@@ -3,807 +3,250 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UI/UX Design — Prabu Dass</title>
-  <meta name="description" content="UI/UX case studies by Prabu Dass: learning-platform dashboards, video learning flows, pricing and course pages, SaaS branding hubs and marketing websites.">
-  <meta property="og:title" content="UI/UX Design — Prabu Dass">
-  <meta property="og:description" content="Product screens, dashboards and design systems, from first flow to developer handoff.">
+  <title>UI/UX design by Prabu Dass: case studies and product work</title>
+  <meta name="description" content="UI/UX case studies by Prabu Dass: Log2Base2, a car centre display, Plato and PrankPop, plus shorter product and website projects.">
+  <link rel="canonical" href="https://prabudass-portfolio.netlify.app/ui-ux.html">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://prabudass-portfolio.netlify.app/assets/img/og-image.jpg">
-  <meta name="theme-color" content="#ECEEF1">
+  <meta property="og:title" content="UI/UX design by Prabu Dass: case studies and product work">
+  <meta property="og:description" content="UI/UX case studies by Prabu Dass: Log2Base2, a car centre display, Plato and PrankPop, plus shorter product and website projects.">
+  <meta property="og:url" content="https://prabudass-portfolio.netlify.app/ui-ux.html">
+  <meta property="og:image" content="https://prabudass-portfolio.netlify.app/assets/img/share/ui-ux.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eceef4">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:wght@400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script>/* swallow "transition skipped" rejections from cross-document view transitions */for(const t of["pageswap","pagereveal"])addEventListener(t,e=>{const v=e.viewTransition;if(v)for(const p of["ready","finished","updateCallbackDone"])v[p]?.catch(()=>{});});</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap"></noscript>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="wordmark" href="index.html" aria-label="Prabu Dass, home">Prabu <span><span class="d">D</span>ass</span></a>
-      <nav class="nav" aria-label="Main">
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
-          <span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
-        </button>
-        <ul class="nav-list" id="nav-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="ui-ux.html" aria-current="page">UI/UX Design</a></li>
-          <li><a href="graphic-design.html">Graphic Design</a></li>
-          <li><a href="video-animation.html">Video &amp; Animation</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li aria-hidden="true" class="nav-indicator"></li>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="logo" href="index.html" aria-label="Prabu Dass, home">Prabu <b><i>D</i>ass</b></a>
+      <nav class="nav" id="menu" aria-label="Main">
+        <ul>
+          <li class="only-sheet"><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html" aria-current="page">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+          <li><a href="index.html#about">About</a></li>
         </ul>
       </nav>
+      <a class="btn btn-main btn-s" href="#contact">Hire me</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span aria-hidden="true"></span></button>
     </div>
   </header>
-
+  <div class="scrim" aria-hidden="true"></div>
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="page-title">
-      <div class="wrap">
-        <h1 class="page-hero-title" id="page-title" data-enter style="--i:0">Interfaces that make the next step obvious</h1>
-        <div class="page-hero-grid">
-          <p class="lede" data-enter style="--i:1">Dashboards, learning flows, pricing pages and websites for edtech, SaaS, healthcare and automotive products.</p>
-          <div class="page-hero-aside" data-enter style="--i:2">
-            <p>I've designed product UX since 2018, first as part of the leadership team at Log2Base2, then as UI/UX lead at MindBridges and Encipher Health. I work in Figma and Adobe XD and stay with a design until it ships, including my own apps, <a class="text-link" href="#prank-time">Prank Time</a> and <a class="text-link" href="#tiltopia">Tiltopia</a>, which I designed and built.</p>
-          </div>
-        </div>
-        <figure class="page-hero-media" data-enter style="--i:3">
-          <a href="#in-vehicle" class="frame ratio-21x9" data-parallax aria-label="In-vehicle display UX case study"><img src="assets/img/car-ux/mockups/glass-light.jpg" alt="Ultra-wide car display on a dashboard in morning light"></a>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Approach -->
-    <section class="section section--tight" aria-labelledby="approach-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="approach-title">How I approach a screen</h2>
-          <p>Three habits that show up in every project below.</p>
-        </div>
-        <div class="approach">
-          <div>
-            <h3>Start from the decision</h3>
-            <p>Every screen exists to help someone decide something: enrol, continue, upgrade. I design around that decision first and arrange everything else to support it.</p>
-          </div>
-          <div>
-            <h3>Design every state</h3>
-            <p>The new user with no data, the returning user mid-task, the error. The happy path is the easy part. The other states are where products feel broken or considered.</p>
-          </div>
-          <div>
-            <h3>Hand off something buildable</h3>
-            <p>I work with developers from wireframes onwards, so components, breakpoints and motion are agreed before the final screens, not argued about after.</p>
-          </div>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="wrap with-art">
+        <h1 id="page-title">Interfaces that make the next step obvious</h1>
+        <img class="page-art" src="assets/img/motion/next-step.svg" width="534" height="330" alt="Animation: three screens, each with one clear button that leads to the next" decoding="async">
+        <div class="under">
+          <p class="lede">Dashboards, learning flows, car displays, apps and websites, from the first user flow to developer handoff.</p>
+          <p>I have designed product UX since 2018: at Log2Base2 on the leadership team, then at MindBridges, Encipher Health and BlueBinaries. I work in Figma and Adobe XD, and I know enough front-end to tell what is cheap to build and what isn't.</p>
         </div>
       </div>
     </section>
 
-    <!-- Featured: in-vehicle display UX -->
-    <section class="section section--ruled" id="in-vehicle" aria-labelledby="car-title">
+    <section aria-labelledby="cases-title">
       <div class="wrap">
-        <div class="case-head">
-          <h2 id="car-title" class="case-title-lg">In-vehicle display UX</h2>
-          <p class="case-summary">A centre-display system for a car: home dashboard, navigation, media, phone, apps and settings. I designed it in three visual directions, all built on the same structure, so a brand can change the look without relearning the layout.</p>
-          <dl class="case-facts">
-            <div><dt>Platform</dt><dd>Centre display, 16:9 and ultra-wide 8:3</dd></div>
-            <div><dt>Scope</dt><dd>Information architecture, UI and visual design</dd></div>
-            <div><dt>Screens</dt><dd>Six core screens in two directions, plus a wide home screen in light and dark</dd></div>
-            <div><dt>Directions</dt><dd>Sand, Blue and Glass</dd></div>
-          </dl>
-        </div>
-
-        <figure>
-          <div class="frame ratio-16x10" data-reveal><img src="assets/img/car-ux/mockups/glass-dark.jpg" alt="Ultra-wide home screen in dark mode on a car's dashboard at night" loading="lazy"></div>
-          <figcaption>The Glass direction's ultra-wide home screen at night: clock and weather, connected phone, media, navigation and FM radio, with a dock along the bottom.</figcaption>
-        </figure>
-
-        <div class="case-body">
-          <div class="case-block">
-            <h4>Built for a glance</h4>
-            <p>The number a driver needs most is always the biggest thing on screen: speed on the home screen, distance to the next turn in navigation, the call timer and end-call button on a call.</p>
-          </div>
-          <div class="case-block">
-            <h4>Controls where the hand is</h4>
-            <p>A fixed rail on the driver's side, or a bottom dock on the wide layout, keeps all six destinations one tap away from any screen. Volume stays in the dock on the wide screen, so it never needs a menu.</p>
-          </div>
-          <div class="case-block">
-            <h4>One system, three looks</h4>
-            <p>Every direction shares the same structure and components; only colour, wallpaper and density change. Settings let drivers set wallpaper, text size, brightness, a dark-mode schedule and the colour of the ambient lighting.</p>
-          </div>
-        </div>
-
-        <!-- Sand -->
-        <div class="switcher" data-switcher="Sand">
-          <div class="switcher-head">
-            <div>
-              <h4>Sand</h4>
-              <p>A warm, low-glare palette with landscape wallpapers and an orange accent. The home screen brings speed, driver-assist status, the next turn, media and dual-zone climate into one view.</p>
-            </div>
-            <div class="tablist" role="tablist" aria-label="Sand direction screens">
-              <button type="button" role="tab" aria-selected="true" tabindex="0" data-mockup="assets/img/car-ux/mockups/sand-home.jpg" data-screen="assets/img/car-ux/screens/sand-home.jpg">Home</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/sand-navigation.jpg" data-screen="assets/img/car-ux/screens/sand-navigation.jpg">Navigation</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/sand-media.jpg" data-screen="assets/img/car-ux/screens/sand-media.jpg">Media</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/sand-phone.jpg" data-screen="assets/img/car-ux/screens/sand-phone.jpg">Phone</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/sand-apps.jpg" data-screen="assets/img/car-ux/screens/sand-apps.jpg">Apps</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/sand-settings.jpg" data-screen="assets/img/car-ux/screens/sand-settings.jpg">Settings</button>
-            </div>
-          </div>
-          <div class="switcher-stage" role="tabpanel" aria-label="Selected Sand screen">
-            <figure><div class="frame ratio-16x10" data-reveal><img data-switch-mockup src="assets/img/car-ux/mockups/sand-home.jpg" alt="Home screen on the car's centre display" loading="lazy"></div></figure>
-            <figure class="switcher-flat">
-              <button class="image-trigger" type="button" data-image="assets/img/car-ux/screens/sand-home.jpg" data-title="Sand: Home">
-                <span class="frame zoom" style="aspect-ratio: 16/9"><img data-switch-screen src="assets/img/car-ux/screens/sand-home.jpg" alt="Home screen, flat" loading="lazy"></span>
-              </button>
-              <figcaption>The flat screen. Select it to view full size.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- Blue -->
-        <div class="switcher" data-switcher="Blue">
-          <div class="switcher-head">
-            <div>
-              <h4>Blue</h4>
-              <p>A cool daylight direction with a blue accent and a status bar on every screen. Metric units, a speed-limit badge, range and tyre pressure on the home screen, recent calls beside the active call, and ambient-lighting colours in settings.</p>
-            </div>
-            <div class="tablist" role="tablist" aria-label="Blue direction screens">
-              <button type="button" role="tab" aria-selected="true" tabindex="0" data-mockup="assets/img/car-ux/mockups/blue-home.jpg" data-screen="assets/img/car-ux/screens/blue-home.jpg">Home</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/blue-navigation.jpg" data-screen="assets/img/car-ux/screens/blue-navigation.jpg">Navigation</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/blue-media.jpg" data-screen="assets/img/car-ux/screens/blue-media.jpg">Media</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/blue-phone.jpg" data-screen="assets/img/car-ux/screens/blue-phone.jpg">Phone</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/blue-apps.jpg" data-screen="assets/img/car-ux/screens/blue-apps.jpg">Apps</button>
-              <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mockup="assets/img/car-ux/mockups/blue-settings.jpg" data-screen="assets/img/car-ux/screens/blue-settings.jpg">Settings</button>
-            </div>
-          </div>
-          <div class="switcher-stage" role="tabpanel" aria-label="Selected Blue screen">
-            <figure><div class="frame ratio-16x10" data-reveal><img data-switch-mockup src="assets/img/car-ux/mockups/blue-home.jpg" alt="Home screen on the car's centre display" loading="lazy"></div></figure>
-            <figure class="switcher-flat">
-              <button class="image-trigger" type="button" data-image="assets/img/car-ux/screens/blue-home.jpg" data-title="Blue: Home">
-                <span class="frame zoom" style="aspect-ratio: 16/9"><img data-switch-screen src="assets/img/car-ux/screens/blue-home.jpg" alt="Home screen, flat" loading="lazy"></span>
-              </button>
-              <figcaption>The flat screen. Select it to view full size.</figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- Glass -->
-        <div class="switcher">
-          <div class="switcher-head">
-            <div>
-              <h4>Glass</h4>
-              <p>An ultra-wide layout for a full-width display, with translucent panels, a bottom dock and an FM radio tuning dial. The same screen in light and dark.</p>
-            </div>
-          </div>
-          <div class="case-gallery">
-            <figure class="g-half"><div class="frame ratio-16x10" data-reveal><img src="assets/img/car-ux/mockups/glass-light.jpg" alt="Ultra-wide home screen in light mode on a car's dashboard in the morning" loading="lazy"></div><figcaption>Light, morning</figcaption></figure>
-            <figure class="g-half"><div class="frame ratio-16x10" data-reveal><img src="assets/img/car-ux/mockups/glass-dark.jpg" alt="Ultra-wide home screen in dark mode on a car's dashboard at night" loading="lazy"></div><figcaption>Dark, night</figcaption></figure>
-            <figure class="g-full">
-              <button class="image-trigger" type="button" data-image="assets/img/car-ux/screens/glass-light.jpg" data-title="Glass: home screen, light">
-                <span class="frame zoom" style="aspect-ratio: 1920/720"><img src="assets/img/car-ux/screens/glass-light.jpg" alt="Ultra-wide home screen in light mode, flat" loading="lazy"></span>
-              </button>
-            </figure>
-            <figure class="g-full">
-              <button class="image-trigger" type="button" data-image="assets/img/car-ux/screens/glass-dark.jpg" data-title="Glass: home screen, dark">
-                <span class="frame zoom" style="aspect-ratio: 1920/720"><img src="assets/img/car-ux/screens/glass-dark.jpg" alt="Ultra-wide home screen in dark mode, flat" loading="lazy"></span>
-              </button>
-            </figure>
-          </div>
-        </div>
-
-        <div class="placeholder-note" style="margin-top: var(--s-7)">
-          <p><strong>To add:</strong> the brief and who it was for, the constraints (screen sizes, driver-distraction guidelines), user flows and any testing notes.</p>
-          <!-- PLACEHOLDER: in-vehicle project context. Confirm whether this can be attributed to a client (e.g. BlueBinaries) or should stay unattributed. -->
+        <h2 class="vh" id="cases-title">Case studies</h2>
+        <div class="lead-cases">
+          <a class="lead lead-l2b2" id="platform" href="log2base2.html">
+            <span class="pic" aria-hidden="true"><span class="laptop"><span class="lid"><img src="assets/img/cases/l2b2/courses-800.webp" srcset="assets/img/cases/l2b2/courses-480.webp 480w, assets/img/cases/l2b2/courses-800.webp 800w, assets/img/cases/l2b2/courses-1600.webp 1600w" sizes="(max-width: 860px) 76vw, 44vw" width="1600" height="1000" alt="" decoding="async"></span><span class="base"></span></span></span>
+            <i id="learner-dashboard"></i><i id="video-page"></i><b>Log2Base2</b><span>Platform UX and learner dashboard for a site with 700K+ learners</span></a>
+          <a class="lead lead-car" id="in-vehicle" href="car-display.html">
+            <span class="pic" aria-hidden="true"><img src="assets/img/cases/car/cabin-scene-900.webp" width="900" height="975" alt="" decoding="async"></span>
+            <b>Car centre display</b><span>14 screens in three looks, all on one layout</span></a>
+          <a class="lead lead-plato" id="plato-hub" href="plato.html">
+            <span class="pic" aria-hidden="true"><img src="assets/img/cases/plato/office-1848.webp" srcset="assets/img/cases/plato/office-1000.webp 1000w, assets/img/cases/plato/office-1848.webp 1848w" sizes="(max-width: 860px) 100vw, 40vw" width="1848" height="1232" alt="" loading="lazy" decoding="async"></span>
+            <b>Plato</b><span>Identity and brand hub for a SaaS product</span></a>
+          <a class="lead lead-prank" id="prank-time" href="prankpop.html">
+            <span class="pic" aria-hidden="true"><span class="phone pop"><img src="assets/img/cases/prank/s-messages-515.webp" srcset="assets/img/cases/prank/s-messages-300.webp 300w, assets/img/cases/prank/s-messages-515.webp 515w" sizes="(max-width: 860px) 24vw, 14vw" width="515" height="1036" alt="" loading="lazy" decoding="async"></span><span class="phone pop"><img src="assets/img/cases/prank/s-video-515.webp" srcset="assets/img/cases/prank/s-video-300.webp 300w, assets/img/cases/prank/s-video-515.webp 515w" sizes="(max-width: 860px) 24vw, 14vw" width="515" height="1036" alt="" loading="lazy" decoding="async"></span><span class="phone pop"><img src="assets/img/cases/prank/s-pranked-512.webp" srcset="assets/img/cases/prank/s-pranked-300.webp 300w, assets/img/cases/prank/s-pranked-512.webp 512w" sizes="(max-width: 860px) 24vw, 14vw" width="512" height="1030" alt="" loading="lazy" decoding="async"></span></span>
+            <i id="prankpop"></i><b>PrankPop</b><span>My own Android app, live on Google Play</span></a>
         </div>
       </div>
     </section>
 
-    <!-- Featured: Prank Time (personal app) -->
-    <section class="section section--ruled" id="prank-time" aria-labelledby="pt-title">
+    <section class="section" id="projects" aria-labelledby="more-title">
       <div class="wrap">
-        <div class="case-head">
-          <h2 id="pt-title" class="case-title-lg pt-title"><img class="pt-icon" src="assets/img/prank-time/store/icon.png" alt="" width="72" height="72">Prank Time</h2>
-          <p class="case-summary">My own Android app, published under my Pixel Dass name. It shows your friends a fake clock: set a time hours ahead, hand the phone over and watch them panic about being late. I designed and built it end to end: concept, user flows, interface, app icon, store graphics and the app itself, through to publishing it on Google Play.</p>
-          <dl class="case-facts">
-            <div><dt>Type</dt><dd>Personal product, Android</dd></div>
-            <div><dt>Role</dt><dd>Concept, UX, UI, branding and development</dd></div>
-            <div><dt>Status</dt><dd>Live on Google Play, 100+ downloads</dd></div>
-            <div><dt>Publisher</dt><dd>Pixel Dass</dd></div>
-          </dl>
-        </div>
-        <div class="btn-row">
-          <a class="btn store-link" href="https://play.google.com/store/apps/details?id=com.pixeldass.pranktime&amp;hl=en_IN" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l9.6-9.4L4.9 2.2c-.4-.2-.9.1-.9.6zm11.9 7.2L6.6 4.6l9.3 9.1 2.6-2.5zm3.9 1.2-2.6-1.5-2.8 2.7 2.8 2.7 2.6-1.5c.8-.5.8-1.9 0-2.4zM6.6 19.4l9.3-5.4-2.6-2.6z"/></svg>
-            View on Google Play
-          </a>
-        </div>
+        <div class="head-row"><h2 id="more-title">More projects</h2><p>Open any of them for the problem, my role and the decisions behind it.</p></div>
 
-        <figure class="pt-feature">
-          <div class="frame" data-reveal style="aspect-ratio: 1024/500"><img src="assets/img/prank-time/store/feature.webp" alt="Prank Time feature graphic: Fool friends with a fake clock, 29 clock styles, works on lock screen" loading="lazy"></div>
-        </figure>
+        <details class="fold" id="tiltopia">
+          <summary><img src="assets/img/r/tiltopia-icon-512.webp" width="512" height="512" alt="" style="object-position:50% 62%" loading="lazy" decoding="async"><h3>Tiltopia</h3><span class="s">My own game: an emoji block puzzle for Android</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="fold-body">
+            <div class="cols">
+              <div><b>The idea</b><p>Block puzzles are a crowded genre, so the game is built on one new rule: clear a line and the whole board tilts. An arrow shows which way it will slide, so players can plan chains instead of filling gaps.</p></div>
+              <div><b>My role</b><p>Everything: game concept, rules and level design, interface, characters, store graphics and the Android app.</p></div>
+              <div><b>Where it stands</b><p>Built and playable, with an adventure map, a daily challenge and missions. It is not on Google Play yet.</p></div>
+            </div>
+            <div class="posters" style="margin-top: clamp(24px, 3vw, 40px)">
+              <span class="frame"><img src="assets/img/r/tiltopia-tilt-the-board-960.webp" srcset="assets/img/r/tiltopia-tilt-the-board-480.webp 480w, assets/img/r/tiltopia-tilt-the-board-960.webp 960w, assets/img/r/tiltopia-tilt-the-board-1080.webp 1080w" sizes="(max-width: 900px) 46vw, 23vw" width="1080" height="1920" alt="Tilt the board: a chain combo" loading="lazy" decoding="async"></span>
+              <span class="frame"><img src="assets/img/r/tiltopia-new-emojis-960.webp" srcset="assets/img/r/tiltopia-new-emojis-480.webp 480w, assets/img/r/tiltopia-new-emojis-960.webp 960w, assets/img/r/tiltopia-new-emojis-1080.webp 1080w" sizes="(max-width: 900px) 46vw, 23vw" width="1080" height="1920" alt="New emojis every level" loading="lazy" decoding="async"></span>
+              <span class="frame"><img src="assets/img/r/tiltopia-adventure-map-960.webp" srcset="assets/img/r/tiltopia-adventure-map-480.webp 480w, assets/img/r/tiltopia-adventure-map-960.webp 960w, assets/img/r/tiltopia-adventure-map-1080.webp 1080w" sizes="(max-width: 900px) 46vw, 23vw" width="1080" height="1920" alt="Adventure map" loading="lazy" decoding="async"></span>
+              <span class="frame"><img src="assets/img/r/tiltopia-celebrate-960.webp" srcset="assets/img/r/tiltopia-celebrate-480.webp 480w, assets/img/r/tiltopia-celebrate-960.webp 960w, assets/img/r/tiltopia-celebrate-1080.webp 1080w" sizes="(max-width: 900px) 46vw, 23vw" width="1080" height="1920" alt="Level completed" loading="lazy" decoding="async"></span>
+            </div>
+          </div>
+        </details>
 
-        <div class="pt-trio" aria-label="Three Prank Time store screens">
-          <div class="frame store-shot"><img src="assets/img/prank-time/store/use-their-screen.webp" alt="Use their screen: upload a screenshot and add a fake clock" loading="lazy"></div>
-          <div class="frame store-shot"><img src="assets/img/prank-time/store/clock-styles.webp" alt="29 clock styles, digital and analogue" loading="lazy"></div>
-          <div class="frame store-shot"><img src="assets/img/prank-time/store/pick-the-moment.webp" alt="Pick the moment: set the fake time and when it pops up" loading="lazy"></div>
-        </div>
+        <details class="fold" id="mothertong">
+          <summary><img src="assets/img/r/ui-ux-ux-mothertong-1-960.webp" srcset="assets/img/r/ui-ux-ux-mothertong-1-480.webp 480w, assets/img/r/ui-ux-ux-mothertong-1-960.webp 960w, assets/img/r/ui-ux-ux-mothertong-1-1600.webp 1600w" sizes="190px" width="1600" height="1200" alt="" loading="lazy" decoding="async"><h3>Mothertong</h3><span class="s">Identity, screens, a 3D character and the launch campaign for Log2Base2's language product</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="fold-body">
+            <div class="shots">
+              <figure class="two3"><span class="frame r-16x10"><img src="assets/img/r/ui-ux-ux-mothertong-1-960.webp" srcset="assets/img/r/ui-ux-ux-mothertong-1-480.webp 480w, assets/img/r/ui-ux-ux-mothertong-1-960.webp 960w, assets/img/r/ui-ux-ux-mothertong-1-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 61vw" width="1600" height="1200" alt="Mothertong interface on a floating laptop" loading="lazy" decoding="async"></span></figure>
+              <figure class="third"><button class="open" type="button" data-video="assets/video/ui_ux/ux_mothertong/video.mp4" data-poster="assets/img/ui_ux/ux_mothertong/1.jpg" data-title="Making the Mothertong character"><span class="frame r-4x5"><img src="assets/img/r/posters-mothertong-making-960.webp" srcset="assets/img/r/posters-mothertong-making-480.webp 480w, assets/img/r/posters-mothertong-making-960.webp 960w, assets/img/r/posters-mothertong-making-1138.webp 1138w" sizes="(max-width: 640px) 92vw, 30vw" width="1138" height="640" alt="Animation curves from the making-of video" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="time">0:50</span></span></button><figcaption>Making the 3D character in Cinema 4D</figcaption></figure>
+            </div>
+            <div class="cols">
+              <div><b>The brief</b><p>A language-learning product for a younger, more casual audience. It had to stand on its own and still belong to Log2Base2.</p></div>
+              <div><b>My role</b><p>All the creative work, solo: logo and identity, UI screens, a 3D character, a looping launch banner and the promo video.</p></div>
+              <div><b>The result</b><p>Delivered on schedule for launch. The Log2Base2 team featured the character animation on LinkedIn.</p></div>
+            </div>
+          </div>
+        </details>
 
-        <div class="case-body">
-          <div class="case-block">
-            <h4>Their own screen, a fake time</h4>
-            <p>The most convincing prank uses the victim's real home screen. The app hints at it right on the home screen: take a screenshot, upload it, and the fake clock sits on top. Or pick one of the built-in wallpapers instead.</p>
+        <details class="fold" id="course-page">
+          <summary><img src="assets/img/cases/l2b2/course-1600.webp" srcset="assets/img/cases/l2b2/course-800.webp 800w, assets/img/cases/l2b2/course-1600.webp 1600w" sizes="190px" width="1600" height="1000" alt="" loading="lazy" decoding="async"><h3>Course page</h3><span class="s">The page where a Log2Base2 visitor decides to enrol</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="fold-body">
+            <div class="shots">
+              <figure class="two3"><span class="frame r-16x10 top"><img src="assets/img/cases/l2b2/course-1600.webp" srcset="assets/img/cases/l2b2/course-800.webp 800w, assets/img/cases/l2b2/course-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 61vw" width="1600" height="1000" alt="Course page with a large view of the product" loading="lazy" decoding="async"></span></figure>
+              <figure class="third"><button class="open" type="button" data-long data-image="assets/img/ui_ux/course_page/1.jpg" data-title="Course page, full length"><span class="frame top" style="aspect-ratio: 0.77"><img src="assets/img/r/ui-ux-course-page-1-846.webp" srcset="assets/img/r/ui-ux-course-page-1-480.webp 480w, assets/img/r/ui-ux-course-page-1-846.webp 846w" sizes="(max-width: 640px) 92vw, 30vw" width="846" height="2400" alt="The full course page" loading="lazy" decoding="async"></span></button><figcaption>The full page. Select it to scroll through.</figcaption></figure>
+            </div>
+            <div class="cols">
+              <div><b>The problem</b><p>The old page buried what people needed most: the modules, the time it takes and the level it suits.</p></div>
+              <div><b>My role</b><p>User flows, wireframes, final screens and handoff, with the product manager on what comes first.</p></div>
+              <div><b>Decisions</b><p>A sticky enrol button, a summary card at the top, a module list that folds, and a visual level indicator. It became the template for new course pages.</p></div>
+            </div>
           </div>
-          <div class="case-block">
-            <h4>29 clock styles</h4>
-            <p>Digital and analogue faces modelled on real phones, from Date Classic and Stacked to Glass, Ring and Split Date, so the fake clock matches what the phone would normally show.</p>
+        </details>
+
+        <details class="fold" id="pricing">
+          <summary><img src="assets/img/cases/l2b2/pricing-1600.webp" srcset="assets/img/cases/l2b2/pricing-800.webp 800w, assets/img/cases/l2b2/pricing-1600.webp 1600w" sizes="190px" width="1600" height="1000" alt="" loading="lazy" decoding="async"><h3>Pricing page</h3><span class="s">Three plans and one clear recommendation for Log2Base2</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="fold-body">
+            <div class="shots">
+              <figure class="full"><button class="open" type="button" data-image="assets/img/cases/l2b2/pricing-1600.webp" data-title="Pricing page"><span class="browser"><img src="assets/img/cases/l2b2/pricing-1600.webp" srcset="assets/img/cases/l2b2/pricing-800.webp 800w, assets/img/cases/l2b2/pricing-1600.webp 1600w" sizes="(max-width: 1440px) 92vw, 1328px" width="1600" height="1000" alt="Pricing page with three plans" loading="lazy" decoding="async"></span></button></figure>
+            </div>
+            <div class="cols">
+              <div><b>The problem</b><p>Plans blurred together, feature lists were long, and nothing pointed to a recommended plan. The page raised questions just when people were ready to pay.</p></div>
+              <div><b>My role</b><p>Structure, comparison layout and final screens, with the product manager on features and marketing on the words.</p></div>
+              <div><b>Decisions</b><p>Three separated plans, one highlighted. A short summary first, with the full comparison folded away. Much stronger buttons.</p></div>
+            </div>
           </div>
-          <div class="case-block">
-            <h4>Pick the moment</h4>
-            <p>The settings screen separates the time the clock shows from when the prank pops up, each with its own hour and minute fields. Duration is a row of one-tap presets rather than another picker, and pranks can repeat on chosen days.</p>
+        </details>
+
+        <details class="fold" id="gj-cloud">
+          <summary><img src="assets/img/cases/web/gj-700.webp" srcset="assets/img/cases/web/gj-360.webp 360w, assets/img/cases/web/gj-700.webp 700w, assets/img/cases/web/gj-1400.webp 1400w" sizes="190px" width="1400" height="933" alt="" loading="lazy" decoding="async"><h3>GJ Cloud Solutions</h3><span class="s">Company website, designed and built in WordPress</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="fold-body">
+            <div class="shots">
+              <figure class="two3"><span class="frame r-3x2 top"><img src="assets/img/cases/web/gj-700.webp" srcset="assets/img/cases/web/gj-360.webp 360w, assets/img/cases/web/gj-700.webp 700w, assets/img/cases/web/gj-1400.webp 1400w" sizes="(max-width: 640px) 92vw, 61vw" width="1400" height="933" alt="GJ Cloud Solutions home page" loading="lazy" decoding="async"></span></figure>
+              <figure class="third"><button class="open" type="button" data-long data-image="assets/img/ui_ux/gj/1.jpg" data-title="GJ Cloud Solutions, full page"><span class="frame white top" style="aspect-ratio: 0.72"><img src="assets/img/r/ui-ux-gj-1-614.webp" srcset="assets/img/r/ui-ux-gj-1-480.webp 480w, assets/img/r/ui-ux-gj-1-614.webp 614w" sizes="(max-width: 640px) 92vw, 30vw" width="614" height="2400" alt="The full home page" loading="lazy" decoding="async"></span></button><figcaption>The full page. Select it to scroll through.</figcaption></figure>
+            </div>
+            <div class="cols">
+              <div><b>The problem</b><p>A cloud services company selling to IT decision makers had no website that matched what it could do.</p></div>
+              <div><b>My role</b><p>Structure, visual design, custom artwork and the WordPress build, alongside the wider brand work.</p></div>
+              <div><b>The result</b><p>The site became the company's main place to win new clients and the base for its marketing.</p></div>
+            </div>
           </div>
-          <div class="case-block">
-            <h4>Works on the lock screen</h4>
-            <p>At the set moment the fake clock fills the screen, even on the lock screen, so it looks like the phone itself is showing the wrong time.</p>
+        </details>
+
+        <details class="fold" id="mindbridges">
+          <summary><img src="assets/img/cases/web/mindbridges-700.webp" srcset="assets/img/cases/web/mindbridges-360.webp 360w, assets/img/cases/web/mindbridges-700.webp 700w, assets/img/cases/web/mindbridges-1400.webp 1400w" sizes="190px" width="1400" height="933" alt="" loading="lazy" decoding="async"><h3>MindBridges</h3><span class="s">Company website, designed and built in WordPress</span><span class="sign" aria-hidden="true"></span></summary>
+          <div class="fold-body">
+            <div class="shots">
+              <figure class="two3"><span class="frame r-3x2 top"><img src="assets/img/cases/web/mindbridges-700.webp" srcset="assets/img/cases/web/mindbridges-360.webp 360w, assets/img/cases/web/mindbridges-700.webp 700w, assets/img/cases/web/mindbridges-1400.webp 1400w" sizes="(max-width: 640px) 92vw, 61vw" width="1400" height="933" alt="MindBridges home page" loading="lazy" decoding="async"></span></figure>
+              <figure class="third"><button class="open" type="button" data-long data-image="assets/img/ui_ux/mindbridges/1.jpg" data-title="MindBridges, full page"><span class="frame top" style="aspect-ratio: 0.72"><img src="assets/img/r/ui-ux-mindbridges-1-723.webp" srcset="assets/img/r/ui-ux-mindbridges-1-480.webp 480w, assets/img/r/ui-ux-mindbridges-1-723.webp 723w" sizes="(max-width: 640px) 92vw, 30vw" width="723" height="2400" alt="The full home page" loading="lazy" decoding="async"></span></button><figcaption>The full page. Select it to scroll through.</figcaption></figure>
+            </div>
+            <div class="cols">
+              <div><b>The problem</b><p>A company that does both consulting and multimedia had to show its full range without looking unfocused.</p></div>
+              <div><b>My role</b><p>Structure, layout, type, custom artwork and the WordPress build.</p></div>
+              <div><b>The result</b><p>The company's main touchpoint for enterprise clients.</p></div>
+            </div>
           </div>
-          <div class="case-block">
-            <h4>Learn it in four steps</h4>
-            <p>A short "How it works" tour explains the idea in four illustrated steps, with Skip always available, and ends on one clear action: "Let's prank!"</p>
-          </div>
-          <div class="case-block">
-            <h4>A playful identity</h4>
-            <p>A winking alarm-clock character, purple-to-orange gradients and glossy, toy-like buttons. It looks like a toy because it is one, while the controls stay large and easy to hit.</p>
-          </div>
-        </div>
+        </details>
+
+        <p class="after muted" style="max-width: 62ch">I also led UX for healthcare products at Encipher Health. Those screens are not shown here, so ask me about them.</p>
       </div>
+    </section>
 
-      <div class="wrap" style="margin-top: var(--s-8)">
-        <h3 class="case-subhead">From install to the prank</h3>
-        <p class="muted prose" style="margin-bottom: var(--s-5)">The Play Store screens, in the order you meet them. Scroll sideways.</p>
-        <ol class="flow flow--store" aria-label="Prank Time journey">
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/easy-4-steps.webp" alt="Easy 4 steps: the How it works tour" loading="lazy"></div><p class="flow-cap"><span><strong>Quick tour</strong><span>Four steps, skippable.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/start-home.webp" alt="Home screen with upload, Choose Background and My Pranks" loading="lazy"></div><p class="flow-cap"><span><strong>Home</strong><span>Upload a screenshot or pick a background.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/start-background.webp" alt="Home and Choose Background screens side by side" loading="lazy"></div><p class="flow-cap"><span><strong>Choose background</strong><span>One tap from home.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/wallpapers.webp" alt="Swipeable wallpaper gallery" loading="lazy"></div><p class="flow-cap"><span><strong>Wallpapers</strong><span>Swipe to pick a look.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/clock-styles.webp" alt="Choose Clock grid with 29 styles" loading="lazy"></div><p class="flow-cap"><span><strong>Clock style</strong><span>29 digital and analogue faces.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/pick-the-moment.webp" alt="Prank settings: fake time, set time, duration, repeat" loading="lazy"></div><p class="flow-cap"><span><strong>Pick the moment</strong><span>Fake time and when it pops up.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/prank-their-screen.webp" alt="Three steps: screenshot their screen, upload, fake clock on their own screen" loading="lazy"></div><p class="flow-cap"><span><strong>Prank their screen</strong><span>Screenshot, upload, done.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/use-their-screen.webp" alt="A home screen showing a fake 10:10" loading="lazy"></div><p class="flow-cap"><span><strong>The result</strong><span>A fake clock on a real screen.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/prank-time/store/fake-the-time.webp" alt="Fake the time: a lock screen showing 10:10" loading="lazy"></div><p class="flow-cap"><span><strong>Fake the time</strong><span>Hand it over and watch.</span></span></p></li>
+    <section class="section brandwall" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head-row"><h2 id="how-title">How I work</h2><p>The steps flex with the project. The order rarely does.</p></div>
+        <div class="habits">
+          <div><h3>Start from the decision</h3><p>Every screen helps someone decide something: enrol, continue, upgrade. I design around that decision and arrange the rest to support it.</p></div>
+          <div><h3>Design every state</h3><p>The new user with no data, the returning user in the middle of a task, the error. The happy path is the easy part.</p></div>
+          <div><h3>Hand over something buildable</h3><p>I work with developers from the wireframes on, so components, breakpoints and motion are agreed early.</p></div>
+        </div>
+        <ol class="ladder">
+          <li><img src="assets/img/motion/step-1.svg" width="200" height="130" alt="" loading="lazy" decoding="async"><b>Understand</b><span>The goal, the people, the limits, and what success looks like.</span></li>
+          <li><img src="assets/img/motion/step-2.svg" width="200" height="130" alt="" loading="lazy" decoding="async"><b>Map</b><span>Journeys, states and structure before any pixels.</span></li>
+          <li><img src="assets/img/motion/step-3.svg" width="200" height="130" alt="" loading="lazy" decoding="async"><b>Wireframe</b><span>Simple layouts to agree on with product and engineering.</span></li>
+          <li><img src="assets/img/motion/step-4.svg" width="200" height="130" alt="" loading="lazy" decoding="async"><b>Design</b><span>Final screens, components and prototypes in Figma or XD.</span></li>
+          <li><img src="assets/img/motion/step-5.svg" width="200" height="130" alt="" loading="lazy" decoding="async"><b>Hand over</b><span>Specs and motion notes, then a review of what ships.</span></li>
         </ol>
-      </div>
-
-      <div class="wrap" style="margin-top: var(--s-8)">
-        <h3 class="case-subhead">How the screens evolved</h3>
-        <p class="muted prose" style="margin-bottom: var(--s-6)">Two screens in their first version and as they ship today.</p>
-        <div class="compare">
-          <div>
-            <h4>Prank settings</h4>
-            <p>The first version used scroll-wheel pickers in long pill rows and a two-number duration. Today it uses separate hour and minute fields with AM/PM toggles, one-tap duration presets and grouped sections, in a glossier visual style.</p>
-            <div class="compare-pair">
-              <figure><div class="phone"><img src="assets/img/prank-time/setup-v1.jpg" alt="First version of the settings screen with pill-row pickers" loading="lazy"></div><figcaption>First version</figcaption></figure>
-              <figure><div class="frame store-shot"><img src="assets/img/prank-time/store/pick-the-moment.webp" alt="Current settings screen" loading="lazy"></div><figcaption>Today</figcaption></figure>
-            </div>
-          </div>
-          <div>
-            <h4>Home</h4>
-            <p>The first home was just an upload box and two buttons. Today it adds a brand header, a help button that reopens the tour, and a hint suggesting a screenshot of the victim's own home screen.</p>
-            <div class="compare-pair">
-              <figure><div class="phone"><img src="assets/img/prank-time/home-v1.jpg" alt="First version of the home screen" loading="lazy"></div><figcaption>First version</figcaption></figure>
-              <figure><div class="frame store-shot"><img src="assets/img/prank-time/store/start-home.webp" alt="Current home screen" loading="lazy"></div><figcaption>Today</figcaption></figure>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured: Tiltopia (personal game) -->
-    <section class="section section--ruled" id="tiltopia" aria-labelledby="tt-title">
-      <div class="wrap">
-        <div class="case-head">
-          <h2 id="tt-title" class="case-title-lg pt-title"><img class="pt-icon" src="assets/img/tiltopia/icon.png" alt="" width="72" height="72">Tiltopia</h2>
-          <p class="case-summary">My second app: an emoji block puzzle with a twist. Place blocks to clear rows and columns, and every clear tilts the board, sliding the remaining blocks into new chains and combos. I designed and built it end to end: game concept, rules and level design, interface, characters, store graphics and the Android app.</p>
-          <dl class="case-facts">
-            <div><dt>Type</dt><dd>Personal product, mobile game</dd></div>
-            <div><dt>Role</dt><dd>Concept, game design, UX, UI, art and development</dd></div>
-            <div><dt>Platform</dt><dd>Android, plus a web version</dd></div>
-            <div><dt>Status</dt><dd>Launching soon on Google Play</dd></div>
-          </dl>
-        </div>
-
-        <figure class="pt-feature">
-          <div class="frame" data-reveal style="aspect-ratio: 1024/500"><img src="assets/img/tiltopia/feature.png" alt="Tiltopia: Emoji Block Puzzle feature graphic with three smiling block characters" loading="lazy"></div>
-        </figure>
-
-        <div class="pt-trio" aria-label="Three Tiltopia store screens">
-          <div class="frame store-shot"><img src="assets/img/tiltopia/new-emojis.webp" alt="New emojis every level: an ocean-themed board" loading="lazy"></div>
-          <div class="frame store-shot"><img src="assets/img/tiltopia/tilt-the-board.webp" alt="Tilt the board: a chain combo with an Amazing! callout" loading="lazy"></div>
-          <div class="frame store-shot"><img src="assets/img/tiltopia/adventure-map.webp" alt="Epic adventure map with levels, stars and themed worlds" loading="lazy"></div>
-        </div>
-
-        <div class="case-body">
-          <div class="case-block">
-            <h4>One rule that changes everything</h4>
-            <p>Block puzzles are a crowded genre, so the game is built around a single new idea: clear a line and the board tilts. A "Next tilt" arrow shows which way it will slide, so players can plan chain reactions instead of just filling gaps.</p>
-          </div>
-          <div class="case-block">
-            <h4>Readable at a glance</h4>
-            <p>Score, best, coins and the next tilt sit in a fixed top bar, and boosters (Bomb, Flip tilt, Shuffle, Undo) sit in a fixed bottom bar with counts on each. Big callouts like "Chain x3!" and "Amazing!" reward combos without hiding the board.</p>
-          </div>
-          <div class="case-block">
-            <h4>A world to progress through</h4>
-            <p>An adventure map leads through themed worlds of emojis (fruit, ocean, bugs, sport, space and more) with gems to collect and up to three stars per level, so every session moves the player forward.</p>
-          </div>
-          <div class="case-block">
-            <h4>Reasons to come back</h4>
-            <p>A daily challenge gives everyone the same puzzle each day, alongside missions, a day streak, a daily chest, a shop and stats, all one tap from the main menu.</p>
-          </div>
-          <div class="case-block">
-            <h4>Learn by doing</h4>
-            <p>The tutorial teaches with the real board: one tip, one gap, a hand showing where to drag. Skip is always there, and the first win comes within seconds.</p>
-          </div>
-          <div class="case-block">
-            <h4>Characters with personality</h4>
-            <p>Glossy, squishy block characters (a smiling yellow cube, a heart-eyed pink one, a winking blue one) give the game a mascot set and carry through the icon, store art and celebrations.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap" style="margin-top: var(--s-8)">
-        <h3 class="case-subhead">The game, screen by screen</h3>
-        <p class="muted prose" style="margin-bottom: var(--s-5)">From the first tutorial move to a level win. Scroll sideways.</p>
-        <ol class="flow flow--store" aria-label="Tiltopia screens">
-          <li><div class="frame store-shot"><img src="assets/img/tiltopia/easy-to-learn.webp" alt="Tutorial: drag the block into the gap to fill the row" loading="lazy"></div><p class="flow-cap"><span><strong>Learn</strong><span>One tip, one move.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/tiltopia/daily-challenges.webp" alt="Main menu with Play, Adventure, Daily Challenge, Missions, Daily chest, Shop and Stats" loading="lazy"></div><p class="flow-cap"><span><strong>Menu</strong><span>Every mode one tap away.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/tiltopia/tilt-the-board.webp" alt="Gameplay with a chain combo" loading="lazy"></div><p class="flow-cap"><span><strong>Tilt and chain</strong><span>Every clear slides the blocks.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/tiltopia/new-emojis.webp" alt="Ocean emoji level with gems to collect" loading="lazy"></div><p class="flow-cap"><span><strong>New emojis</strong><span>A fresh set each level.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/tiltopia/adventure-map.webp" alt="Adventure map" loading="lazy"></div><p class="flow-cap"><span><strong>Adventure</strong><span>Worlds, gems and stars.</span></span></p></li>
-          <li><div class="frame store-shot"><img src="assets/img/tiltopia/celebrate.webp" alt="Level completed with three stars, trophy and confetti" loading="lazy"></div><p class="flow-cap"><span><strong>Celebrate</strong><span>Stars, coins and confetti.</span></span></p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Selected projects index -->
-    <section class="section section--ruled" id="projects" aria-labelledby="projects-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="projects-title">Selected projects</h2>
-          <p>Nine shipped projects. The first three are full case studies; the rest open below.</p>
-        </div>
-        <div class="project-index">
-          <a class="tile" href="#platform">
-            <div class="frame ratio-16x10 zoom" data-reveal><img src="assets/img/ui_ux/ux_design/ux_thumbnail.jpg" alt="Log2Base2 platform UX overview" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Platform UX and SVG animation system</span><span class="tile-kind">Log2Base2</span></div>
-          </a>
-          <a class="tile" href="#learner-dashboard">
-            <div class="frame ratio-4x3 zoom" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/t2.jpg" alt="Learner dashboard on a laptop" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Learner dashboard</span><span class="tile-kind">Log2Base2</span></div>
-          </a>
-          <a class="tile" href="#video-page">
-            <div class="frame ratio-4x3 zoom" data-reveal><img src="assets/img/ui_ux/video_page_design/1.jpg" alt="Video learning page on a laptop" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Video learning page</span><span class="tile-kind">Log2Base2</span></div>
-          </a>
-          <a class="tile" href="#course-page">
-            <div class="frame frame--scroll ratio-4x3" data-reveal><img src="assets/img/ui_ux/course_page/1.jpg" alt="Full course page design" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Course page</span><span class="tile-kind">Log2Base2</span></div>
-          </a>
-          <a class="tile" href="#pricing">
-            <div class="frame ratio-4x3 zoom" data-reveal><img src="assets/img/ui_ux/pricing_page/1.jpg" alt="Three-tier pricing page" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Pricing page</span><span class="tile-kind">Log2Base2</span></div>
-          </a>
-          <a class="tile" href="#mothertong">
-            <div class="frame ratio-21x9 zoom" data-reveal><img src="assets/img/ui_ux/ux_mothertong/1.jpg" alt="Mothertong interface on a floating laptop" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Mothertong</span><span class="tile-kind">Log2Base2</span></div>
-          </a>
-          <a class="tile" href="#plato-hub">
-            <div class="frame ratio-16x10 zoom" data-reveal><img src="assets/img/ui_ux/plato_branding/2.jpg" alt="Plato SharePoint hub on a laptop" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">Plato brand hub on SharePoint</span><span class="tile-kind">MindBridges</span></div>
-          </a>
-          <a class="tile" href="#gj-cloud">
-            <div class="frame frame--scroll ratio-4x3" data-reveal><img src="assets/img/ui_ux/gj/1.jpg" alt="GJ Cloud Solutions homepage, full length" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">GJ Cloud Solutions website</span><span class="tile-kind">MindBridges</span></div>
-          </a>
-          <a class="tile" href="#mindbridges">
-            <div class="frame frame--scroll ratio-4x3" data-reveal><img src="assets/img/ui_ux/mindbridges/1.jpg" alt="MindBridges homepage, full length" loading="lazy"></div>
-            <div class="tile-meta"><span class="tile-title">MindBridges website</span><span class="tile-kind">MindBridges</span></div>
-          </a>
-        </div>
-
-        <div class="placeholder-note" style="margin-top: var(--s-8)">
-          <p><strong>Recent work under wraps.</strong> Healthcare product UX from Encipher Health isn't public yet. I'm happy to walk through it in a call where confidentiality allows.</p>
-          <!-- PLACEHOLDER: add the Encipher Health case study once cleared for publication. -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Case study 1 -->
-    <section aria-labelledby="case-studies-title">
-      <div class="wrap">
-        <h2 class="visually-hidden" id="case-studies-title">Case studies</h2>
-
-        <article class="case" id="platform" aria-labelledby="platform-title">
-          <div class="case-head">
-            <h3 id="platform-title">Platform UX and SVG animation system</h3>
-            <p class="case-summary">Log2Base2 promises to teach programming visually, but its static, disconnected screens didn't live up to that promise. I redesigned the platform's UX and built a set of animated SVGs that explain concepts right on the page.</p>
-            <dl class="case-facts">
-              <div><dt>Client</dt><dd>Log2Base2</dd></div>
-              <div><dt>Role</dt><dd>Senior designer, product leadership team</dd></div>
-              <div><dt>Scope</dt><dd>Information architecture, UI, SVG animation</dd></div>
-              <div><dt>Tools</dt><dd>Adobe XD, Photoshop, SVGator</dd></div>
-            </dl>
-          </div>
-
-          <div class="case-gallery">
-            <figure class="g-two-thirds">
-              <div class="frame ratio-4x3" data-reveal><img src="assets/img/ui_ux/ux_design/1.jpg" alt="Platform homepage, course listing and editor screens" loading="lazy"></div>
-            </figure>
-            <figure class="g-third">
-              <div class="frame frame--scroll" style="aspect-ratio: 3/4.5" data-reveal><img src="assets/img/ui_ux/ux_design/2.jpg" alt="Full-length platform homepage" loading="lazy"></div>
-              <figcaption>The full homepage. Hover to scroll through it.</figcaption>
-            </figure>
-          </div>
-
-          <div class="case-body">
-            <div class="case-block">
-              <h4>The problem</h4>
-              <p>The platform's product is visual learning, yet the interface was a collection of static, unrelated components. It felt generic, and it undercut the one thing that set the product apart.</p>
-            </div>
-            <div class="case-block">
-              <h4>Objectives</h4>
-              <p>Bring structure and motion together so that animation explains rather than decorates. Keep the system coherent and fast across a large, growing content library.</p>
-            </div>
-            <div class="case-block">
-              <h4>Approach</h4>
-              <p>I mapped the platform's information architecture and user flows, then built the UI on one grid and component library. I worked with front-end developers throughout on animation performance and browser support.</p>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-wide">
-              <h4 class="case-subhead">Six animated concepts</h4>
-              <p class="muted prose" style="margin-bottom: var(--s-6)">Each SVG was drawn and animated from scratch in SVGator for one section of the platform. SVG instead of video kept files small and sharp at any size, and each loop is timed to catch the eye without pulling attention from the content.</p>
-              <div class="svg-set">
-                <figure><div class="frame ratio-4x3"><img src="assets/img/ui_ux/ux_design/homepage.svg" alt="Animated illustration: platform overview" loading="lazy"></div><figcaption>Platform overview</figcaption></figure>
-                <figure><div class="frame ratio-4x3"><img src="assets/img/ui_ux/ux_design/code.svg" alt="Animated illustration: interacting with code" loading="lazy"></div><figcaption>Code interaction</figcaption></figure>
-                <figure><div class="frame ratio-4x3"><img src="assets/img/ui_ux/ux_design/visual.svg" alt="Animated illustration: visual learning" loading="lazy"></div><figcaption>Visual learning</figcaption></figure>
-                <figure><div class="frame ratio-4x3"><img src="assets/img/ui_ux/ux_design/ps.svg" alt="Animated illustration: problem solving" loading="lazy"></div><figcaption>Problem solving</figcaption></figure>
-                <figure><div class="frame ratio-4x3"><img src="assets/img/ui_ux/ux_design/hint.svg" alt="Animated illustration: hints" loading="lazy"></div><figcaption>Hints</figcaption></figure>
-                <figure><div class="frame ratio-4x3"><img src="assets/img/ui_ux/ux_design/solution.svg" alt="Animated illustration: solution walkthrough" loading="lazy"></div><figcaption>Solution walkthrough</figcaption></figure>
-              </div>
-            </div>
-            <div class="case-block">
-              <h4>Final solution</h4>
-              <p>One platform experience where screens, components and animations share a single visual language. Each layout puts the concept first and the density of content second.</p>
-            </div>
-            <div class="case-block">
-              <h4>Outcome</h4>
-              <p>The design system and animations shipped across the platform and contributed to a 35% increase in engagement with visual and animated content. The SVG approach became the standard for new concept pages.</p>
-            </div>
-            <div class="case-block">
-              <div class="placeholder-note"><p><strong>To add:</strong> user-flow diagrams and early wireframes for this project.</p></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case study 2 -->
-        <article class="case" id="learner-dashboard" aria-labelledby="dashboard-title">
-          <div class="case-head">
-            <h3 id="dashboard-title">Learner dashboard</h3>
-            <p class="case-summary">The first screen after login has to answer three questions straight away: where did I stop, what should I do next, and how far have I come? The old dashboard gave every learner the same flat layout.</p>
-            <dl class="case-facts">
-              <div><dt>Client</dt><dd>Log2Base2</dd></div>
-              <div><dt>Role</dt><dd>UX lead, end to end</dd></div>
-              <div><dt>Scope</dt><dd>Journey mapping, states, prototyping, handoff</dd></div>
-              <div><dt>Tools</dt><dd>Figma, Photoshop</dd></div>
-            </dl>
-          </div>
-
-          <div class="case-gallery">
-            <figure class="g-full">
-              <div class="frame ratio-16x10 frame--white" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/1.jpg" alt="Dashboard with trial videos grouped by topic" loading="lazy"></div>
-            </figure>
-            <figure class="g-third"><div class="frame ratio-16x10 frame--white" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/2.jpg" alt="My courses view with collapsible tracks" loading="lazy"></div><figcaption>My courses</figcaption></figure>
-            <figure class="g-third"><div class="frame ratio-16x10 frame--white" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/3.jpg" alt="Certificate request screen" loading="lazy"></div><figcaption>Certificates</figcaption></figure>
-            <figure class="g-third"><div class="frame ratio-16x10 frame--white" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/4.jpg" alt="Refer and earn screen with analytics" loading="lazy"></div><figcaption>Refer and earn</figcaption></figure>
-          </div>
-
-          <div class="case-body">
-            <div class="case-block">
-              <h4>The problem</h4>
-              <p>A new learner with no history, an active learner mid-course and a returning learner all have different goals, but they saw the same static layout. Progress read like a report, not a reason to keep going.</p>
-            </div>
-            <div class="case-block">
-              <h4>Discovery and states</h4>
-              <p>I mapped the learner journey and defined the states the dashboard had to serve, then worked with the product manager on which data each state should surface first.</p>
-            </div>
-            <div class="case-block">
-              <h4>Design decisions</h4>
-              <p>A persistent sidebar and a main area that adapts to the learner's state. "Continue learning" is always the strongest element. Progress shows as rings and bars rather than raw numbers, and new learners get a guided path instead of an empty screen.</p>
-            </div>
-          </div>
-
-          <div class="case-gallery" style="margin-top: var(--s-7)">
-            <figure class="g-half"><div class="frame ratio-16x9" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/t1.jpg" alt="Trial videos screen on a laptop" loading="lazy"></div></figure>
-            <figure class="g-half"><div class="frame ratio-16x9" data-reveal><img src="assets/img/ui_ux/dashboard_ux_design/t4.jpg" alt="Refer and earn screen on a laptop, angled" loading="lazy"></div></figure>
-          </div>
-
-          <div class="case-body">
-            <div class="case-block">
-              <h4>Final solution</h4>
-              <p>A multi-state dashboard with shared components across trial videos, courses, certificates and referrals, defined for every breakpoint with the front-end team.</p>
-            </div>
-            <div class="case-block">
-              <h4>Outcome</h4>
-              <p>The component structure and visual language from this project became the baseline for the platform's later product screens.</p>
-            </div>
-            <div class="case-block">
-              <div class="placeholder-note"><p><strong>To add:</strong> journey map and wireframes for the learner states.</p></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Case study 3 -->
-        <article class="case" id="video-page" aria-labelledby="video-title">
-          <div class="case-head">
-            <h3 id="video-title">Video learning page</h3>
-            <p class="case-summary">Log2Base2's learning loop is watch, solve, practise: a concept video, then a puzzle, then problems. It was spread across three pages, and learners dropped off at every hand-off. I brought it into one.</p>
-            <dl class="case-facts">
-              <div><dt>Client</dt><dd>Log2Base2</dd></div>
-              <div><dt>Role</dt><dd>UX lead</dd></div>
-              <div><dt>Scope</dt><dd>Flows, information architecture, UI</dd></div>
-              <div><dt>Tools</dt><dd>Adobe XD, Photoshop</dd></div>
-            </dl>
-          </div>
-
-          <div class="case-gallery">
-            <figure class="g-two-thirds"><div class="frame ratio-4x3" data-reveal><img src="assets/img/ui_ux/video_page_design/1.jpg" alt="Video learning page on a laptop: lesson video with instructor character" loading="lazy"></div></figure>
-            <figure class="g-third">
-              <div class="frame frame--scroll frame--white" style="aspect-ratio: 3/4.5" data-reveal><img src="assets/img/ui_ux/video_page_design/2.jpg" alt="Full page: video, puzzle and practice sections" loading="lazy"></div>
-              <figcaption>Video, puzzle and practice on one page.</figcaption>
-            </figure>
-          </div>
-
-          <div class="case-body">
-            <div class="case-block">
-              <h4>The problem</h4>
-              <p>Three content types with different weights and interactions (a video player, an interactive puzzle and a problem set) had to share one page without becoming cluttered, including on small screens.</p>
-            </div>
-            <div class="case-block">
-              <h4>Flow and structure</h4>
-              <p>I mapped the user flow and organised the page as a top-to-bottom learning sequence: video first, the puzzle directly below, then practice. A progress indicator stays at the top.</p>
-            </div>
-            <div class="case-block">
-              <h4>Design decisions</h4>
-              <p>Practice uses progressive disclosure, showing one problem at a time with a clear next step. Moving between stages needs no page load, so learners never leave the context.</p>
-            </div>
-            <div class="case-block">
-              <h4>Final solution</h4>
-              <p>Validated with product and engineering before handoff, then used as the template for every video-based lesson on the platform.</p>
-            </div>
-            <div class="case-block">
-              <h4>Goal</h4>
-              <p>More time on the page and fewer learners lost between watching, solving and practising.</p>
-            </div>
-            <div class="case-block">
-              <div class="placeholder-note"><p><strong>To add:</strong> the original three-page flow next to the new one-page flow.</p></div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Shorter case studies -->
-    <section class="section" aria-labelledby="more-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="more-title">More case studies</h2>
-          <p>Shorter write-ups. Open any of them for the problem, my role and the decisions behind it.</p>
-        </div>
-
-        <details class="case-more" id="course-page">
-          <summary>
-            <div><h3>Course page</h3><p>Log2Base2. Adobe XD, Photoshop</p></div>
-            <span class="case-more-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case-more-body case-body" style="margin-top:0">
-            <figure class="case-block"><div class="frame frame--scroll" style="aspect-ratio: 3/4" data-reveal><img src="assets/img/ui_ux/course_page/1.jpg" alt="Full course page design" loading="lazy"></div></figure>
-            <div class="case-block">
-              <h4>The problem</h4>
-              <p>This is where people decide whether to enrol, and the old page buried what they needed most: the modules, the time commitment and the level.</p>
-              <h4 style="margin-top: var(--s-5)">My role</h4>
-              <p>End to end, from user flows and wireframes to high-fidelity screens and developer handoff, with the product manager on information hierarchy.</p>
-            </div>
-            <div class="case-block">
-              <h4>Decisions</h4>
-              <p>A sticky enrolment button, a summary card above the fold with the course's key facts, a collapsible module list and a visual level indicator.</p>
-              <h4 style="margin-top: var(--s-5)">Outcome</h4>
-              <p>Implemented across the platform and reused as the template for new course pages.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="case-more" id="pricing">
-          <summary>
-            <div><h3>Pricing page</h3><p>Log2Base2. Adobe XD, Photoshop</p></div>
-            <span class="case-more-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case-more-body">
-            <div class="case-gallery">
-              <figure class="g-half"><div class="frame ratio-4x3" data-reveal><img src="assets/img/ui_ux/pricing_page/1.jpg" alt="Pricing page on a blue background" loading="lazy"></div></figure>
-              <figure class="g-half"><div class="frame ratio-4x3 frame--white" data-reveal><img src="assets/img/ui_ux/pricing_page/2.jpg" alt="Pricing page with highlighted recommended plan" loading="lazy"></div></figure>
-            </div>
-            <div class="case-body">
-              <div class="case-block"><h4>The problem</h4><p>Plans blurred together, feature lists were long and undifferentiated, and nothing pointed to a recommended plan. The page raised questions at the moment people were ready to pay.</p></div>
-              <div class="case-block"><h4>Decisions</h4><p>Three clearly separated tiers, a highlighted recommended plan, a short feature summary with the full comparison collapsed below, and much stronger buttons. I worked with marketing so copy and layout told the same story.</p></div>
-              <div class="case-block"><h4>Outcome</h4><p>A pricing page that is quick to scan and consistent with the rest of the design system, from discovery to purchase.</p></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="case-more" id="mothertong">
-          <summary>
-            <div><h3>Mothertong</h3><p>Log2Base2. Identity, UI, 3D character, launch campaign</p></div>
-            <span class="case-more-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case-more-body">
-            <div class="case-gallery">
-              <figure class="g-two-thirds"><div class="frame ratio-4x3" data-reveal><img src="assets/img/ui_ux/ux_mothertong/1.jpg" alt="Mothertong interface on a floating laptop" loading="lazy"></div></figure>
-              <figure class="g-third">
-                <button class="video-trigger" type="button" data-video="assets/video/ui_ux/ux_mothertong/video.mp4" data-poster="assets/img/ui_ux/ux_mothertong/1.jpg" data-title="Making the Mothertong 3D character">
-                  <span class="frame ratio-3x4 frame--ink zoom"><img src="assets/img/posters/mothertong-making.jpg" alt="Cinema 4D graph editor from the making-of video" loading="lazy"><span class="play" aria-hidden="true"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span></span><span class="duration-badge">0:50</span></span>
-                </button>
-                <figcaption>Making of the 3D character, built in Cinema 4D.</figcaption>
-              </figure>
-            </div>
-            <div class="case-body">
-              <div class="case-block"><h4>The brief</h4><p>A language-learning sub-brand for a younger, more casual audience. It had to stand on its own while still belonging to Log2Base2.</p></div>
-              <div class="case-block"><h4>My role</h4><p>Everything creative, solo: logo and identity, UI screens, a 3D character modelled and animated in Cinema 4D, a looping launch banner and the promo video.</p></div>
-              <div class="case-block"><h4>Outcome</h4><p>Delivered on schedule for launch. The 3D character animation was highlighted by the Log2Base2 team on LinkedIn.</p></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="case-more" id="plato-hub">
-          <summary>
-            <div><h3>Plato brand hub on SharePoint</h3><p>MindBridges. SharePoint, Photoshop</p></div>
-            <span class="case-more-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case-more-body">
-            <div class="case-gallery">
-              <figure class="g-two-thirds"><div class="frame ratio-16x10" data-reveal><img src="assets/img/ui_ux/plato_branding/2.jpg" alt="Plato SharePoint hub on a laptop" loading="lazy"></div></figure>
-              <figure class="g-third"><div class="frame frame--scroll frame--white" style="aspect-ratio: 3/3.75" data-reveal><img src="assets/img/ui_ux/plato_branding/1.jpg" alt="Full-length SharePoint brand hub page" loading="lazy"></div><figcaption>The hub's brand guideline page.</figcaption></figure>
-            </div>
-            <div class="case-body">
-              <div class="case-block"><h4>The problem</h4><p>A new SaaS product needed an identity, and a distributed team needed one reliable place for brand rules and assets instead of shared drives and chat threads.</p></div>
-              <div class="case-block"><h4>My role</h4><p>I designed Plato's identity (see the <a class="text-link" href="graphic-design.html#plato">identity work</a>), then designed and built the SharePoint hub: page structure, asset libraries and brand documentation.</p></div>
-              <div class="case-block"><h4>Outcome</h4><p>The hub became the team's single source for brand and design assets, with do-and-don't examples inline and room to grow without restructuring.</p></div>
-            </div>
-          </div>
-        </details>
-
-        <details class="case-more" id="gj-cloud">
-          <summary>
-            <div><h3>GJ Cloud Solutions website</h3><p>MindBridges client. WordPress, Photoshop</p></div>
-            <span class="case-more-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case-more-body case-body" style="margin-top:0">
-            <figure class="case-block"><div class="frame frame--scroll" style="aspect-ratio: 3/4" data-reveal><img src="assets/img/ui_ux/gj/1.jpg" alt="GJ Cloud Solutions homepage, full length" loading="lazy"></div></figure>
-            <div class="case-block"><h4>The problem</h4><p>A cloud services company selling to IT decision-makers had no digital presence that matched its capabilities.</p><h4 style="margin-top: var(--s-5)">My role</h4><p>Information architecture, visual design, custom assets and the WordPress build, end to end, alongside the wider brand work for the client.</p></div>
-            <div class="case-block"><h4>Decisions</h4><p>A clear value proposition and call to action up front, services as short iconised blocks, and trust signals early in the scroll, before the detail.</p><h4 style="margin-top: var(--s-5)">Outcome</h4><p>The site became the company's main channel for client acquisition and the base for its marketing campaigns.</p></div>
-          </div>
-        </details>
-
-        <details class="case-more" id="mindbridges">
-          <summary>
-            <div><h3>MindBridges website</h3><p>MindBridges. WordPress, Photoshop</p></div>
-            <span class="case-more-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case-more-body case-body" style="margin-top:0">
-            <figure class="case-block"><div class="frame frame--scroll" style="aspect-ratio: 3/4" data-reveal><img src="assets/img/ui_ux/mindbridges/1.jpg" alt="MindBridges homepage, full length" loading="lazy"></div></figure>
-            <div class="case-block"><h4>The problem</h4><p>A consulting and multimedia company with enterprise clients needed to show its full range without looking unfocused.</p><h4 style="margin-top: var(--s-5)">My role</h4><p>Design and WordPress build: information architecture, layout, type system and custom assets. I was the single owner of the site's visual output.</p></div>
-            <div class="case-block"><h4>Decisions</h4><p>A minimal hero led by the positioning statement, services described by benefit rather than feature, and a path from brand to services to contact.</p><h4 style="margin-top: var(--s-5)">Outcome</h4><p>The company's main touchpoint for enterprise business development.</p></div>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Process -->
-    <section class="section section--ruled" aria-labelledby="process-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="process-title">Design process</h2>
-          <p>The steps flex with the project, but the order rarely does.</p>
-        </div>
-        <ol class="process">
-          <li><h3>Understand</h3><p>The business goal, the users, the constraints, and what success looks like.</p></li>
-          <li><h3>Map</h3><p>User journeys, states and information architecture before any pixels.</p></li>
-          <li><h3>Wireframe</h3><p>Low-fidelity layouts to agree on structure with product and engineering.</p></li>
-          <li><h3>Design and prototype</h3><p>High-fidelity screens, components and interactive prototypes in Figma or XD.</p></li>
-          <li><h3>Hand off and refine</h3><p>Specs, breakpoints and motion notes for developers, then review what ships.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Tools -->
-    <section class="section section--ruled" aria-labelledby="ux-tools-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="ux-tools-title">Tools and expertise</h2>
-          <p>Design tools, plus enough front-end knowledge to know what's cheap to build and what isn't.</p>
-        </div>
-        <div class="toolset">
-          <div>
-            <h3>Design</h3>
-            <ul>
-              <li><span>Figma</span><span>UI, prototypes, components</span></li>
-              <li><span>Adobe XD</span><span>UI and prototypes</span></li>
-              <li><span>Photoshop</span><span>Assets and mockups</span></li>
-              <li><span>SVGator</span><span>Interface animation</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Expertise</h3>
-            <ul>
-              <li><span>UX strategy</span><span>Goals and priorities</span></li>
-              <li><span>User research and flows</span><span>Journeys and IA</span></li>
-              <li><span>Design systems</span><span>Components and tokens</span></li>
-              <li><span>Responsive design</span><span>Every breakpoint</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Build</h3>
-            <ul>
-              <li><span>HTML, CSS, JavaScript</span><span>Front-end</span></li>
-              <li><span>WordPress</span><span>Marketing sites</span></li>
-              <li><span>SharePoint</span><span>Intranets and hubs</span></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
   </main>
 
   <!-- Contact -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-inner">
-      <h2 class="contact-title" id="contact-title">Have a product that needs untangling?</h2>
-      <div class="contact-grid">
-        <p>Dashboards, flows, design systems or a full product redesign. Send a short note about what you're building and where it's stuck.</p>
-        <ul class="contact-list">
-          <li><a href="mailto:prabudass@proton.me?subject=UI%2FUX%20project"><span>Email</span><span>prabudass@proton.me</span></a></li>
-          <li><a href="tel:+919626441750"><span>Phone</span><span>+91 96264 41750</span></a></li>
-          <li><a href="https://www.linkedin.com/in/prabu-dass/" target="_blank" rel="noopener"><span>LinkedIn</span><span>in/prabu-dass</span></a></li>
-        </ul>
+  <section class="hire" id="contact" aria-labelledby="hire-title">
+    <div class="wrap section">
+      <img class="plane" src="assets/img/motion/plane.svg" width="560" height="220" alt="" loading="lazy" decoding="async">
+      <h2 id="hire-title">Have a product that needs untangling?</h2>
+      <p class="lede" style="max-width: 52ch; margin-top: 20px">Send a short note with what you need. The buttons open an email with the right questions already in it.</p>
+      <div class="ways">
+        <div class="way way-1">
+          <h3>Freelance project</h3>
+          <p>Product screens, a design system, a website, a brand or a launch video. Useful to include:</p>
+          <ul>
+            <li>What you are building and who it is for</li>
+            <li>What you need from me</li>
+            <li>Your timeline and budget range</li>
+          </ul>
+          <a class="btn btn-main" href="mailto:prabudass@proton.me?subject=Freelance%20project&amp;body=Hi%20Prabu%2C%0A%0AWhat%20we%20are%20building%20and%20who%20it%20is%20for%3A%0A%0AWhat%20we%20need%3A%0A%0ATimeline%3A%0A%0ABudget%20range%3A%0A">Email me about a project</a>
+        </div>
+        <div class="way way-2">
+          <h3>Full-time role</h3>
+          <p>UI/UX lead, product designer or a senior design role. Useful to include:</p>
+          <ul>
+            <li>The role and the team</li>
+            <li>Location, or remote</li>
+            <li>A link to the job description</li>
+          </ul>
+          <a class="btn btn-light" href="mailto:prabudass@proton.me?subject=Full-time%20role&amp;body=Hi%20Prabu%2C%0A%0ARole%20and%20team%3A%0A%0ALocation%20or%20remote%3A%0A%0AJob%20description%20link%3A%0A">Email me about a role</a>
+        </div>
       </div>
-      <div class="btn-row">
-        <a class="btn" href="mailto:prabudass@proton.me?subject=UI%2FUX%20project">Email me about a product</a>
-        <a class="btn btn--ghost" href="graphic-design.html">Next: Graphic design</a>
-      </div>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:prabudass@proton.me">prabudass@proton.me</a><button class="copy" type="button" data-copy="prabudass@proton.me">Copy address</button></li>
+        <li><span>Phone</span><a href="tel:+919626441750">+91 96264 41750</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/prabu-dass/" target="_blank" rel="noopener">in/prabu-dass</a></li>
+        <li><span>Based in</span><strong>Chennai, India</strong></li>
+      </ul>
     </div>
   </section>
 
-  <footer class="site-footer">
+  <footer class="foot">
     <div class="wrap">
-      <p>© <span data-year>2026</span> Prabu Dass. Designed and built by hand.</p>
+      <p>© <span data-year>2026</span> Prabu Dass</p>
       <nav aria-label="Footer">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="ui-ux.html">UI/UX Design</a></li>
-          <li><a href="graphic-design.html">Graphic Design</a></li>
-          <li><a href="video-animation.html">Video &amp; Animation</a></li>
+          <li><a href="ui-ux.html">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
         </ul>
       </nav>
     </div>
   </footer>
 
-  <dialog class="media-modal" aria-label="Video player">
-    <div class="media-modal-stage"></div>
-    <div class="media-modal-bar">
-      <p class="media-modal-title"></p>
-      <button class="media-modal-close" type="button">Close <span aria-hidden="true">✕</span></button>
-    </div>
+  <dialog class="viewer" aria-label="Viewer">
+    <div class="viewer-stage"></div>
+    <div class="viewer-bar"><p></p><button class="btn btn-light btn-s" type="button">Close</button></div>
   </dialog>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>

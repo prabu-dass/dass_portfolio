@@ -1,5 +1,5 @@
 <#
-  Checks every local reference (src, href, poster, data-src, data-video, data-poster, srcset)
+  Checks every local reference (src, href, poster, srcset, data-src, data-video, data-small, data-poster, data-image, data-loop)
   in the site's HTML files and every in-page #anchor. Exits 1 if anything is missing.
   Usage: powershell -ExecutionPolicy Bypass -File tools\check-links.ps1
 #>
@@ -10,7 +10,9 @@ $checked = 0
 foreach ($page in $pages) {
   $html = [IO.File]::ReadAllText($page.FullName)
   $ids = [regex]::Matches($html, '\sid="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
-  $refs = [regex]::Matches($html, '(?:src|href|poster|data-src|data-video|data-poster)="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
+  $refs = @([regex]::Matches($html, '(?:src|href|poster|data-src|data-video|data-small|data-poster|data-image|data-loop)="([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+  # every size listed in a srcset is a file too
+  $refs += [regex]::Matches($html, 'srcset="([^"]+)"') | ForEach-Object { $_.Groups[1].Value -split ',' } | ForEach-Object { ($_.Trim() -split '\s+')[0] }
   foreach ($ref in $refs | Sort-Object -Unique) {
     if ($ref -match '^(https?:|mailto:|tel:|data:|//)') { continue }
     $checked++

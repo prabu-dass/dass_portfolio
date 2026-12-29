@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car cockpit scene (dev tool)</title>
+<!--
+  Draws a car interior with one of the UI screens on the centre display. Used to make the
+  images in assets/img/cases/car/. Everything here is drawn in SVG and CSS, no photos.
+  Query: img = screen image (relative to this file), theme = dusk | day | night,
+         wide = 1 for the 8:3 screens, tall = 1 for the taller crop used on phones,
+         bare = 1 to leave the display out (the website lays the live screen on top),
+         clear = 1 for a see-through windscreen (the website runs assets/img/motion/drive-*.svg behind it).
+  Size: 2400x1350 (wide crop) or 1200x1300 (tall crop).
+-->
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  .scene{position:relative;width:2400px;height:1350px;overflow:hidden}
+  body.tall .scene{width:1200px;height:1300px}
+  .world{position:absolute;inset:0;width:2400px;height:1350px}
+  body.tall .world{transform-origin:0 0;transform:translate(-870px,-10px) scale(.98)}
+  svg{position:absolute;inset:0;width:2400px;height:1350px}
+  .display{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:perspective(3600px) rotateY(-7deg) rotateX(2deg);transform-origin:50% 100%}
+  .glow{position:absolute;inset:-9% -8% -16%;border-radius:90px;background:var(--spill);filter:blur(70px);opacity:.5}
+  .body3d{position:relative;padding:15px;border-radius:40px;background:linear-gradient(165deg,#50535c 0%,#17181c 9%,#08080a 55%,#1d1e23 100%);
+    box-shadow:0 0 0 1.5px #000,inset 0 1.5px 0 rgb(255 255 255/.42),inset 0 -2px 3px rgb(255 255 255/.12),0 60px 90px -20px rgb(0 0 0/.8),0 18px 30px rgb(0 0 0/.55)}
+  .glass{position:relative;overflow:hidden;border-radius:27px;background:#000}
+  .glass img{display:block;width:100%;height:auto}
+  .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgb(255 255 255/.17) 0,rgb(255 255 255/.05) 24%,transparent 24.3%),linear-gradient(180deg,rgb(255 255 255/.07),transparent 18%);mix-blend-mode:screen}
+  body.bare .body3d{visibility:hidden}
+  body.clear{background:transparent}body.clear .grain{display:none}
+  .grain{position:absolute;inset:0;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+</head>
+<body>
+<div class="scene"><div class="world" id="w"></div></div>
+<script>
+const q=new URLSearchParams(location.search), wide=q.get('wide')==='1', name=q.get('theme')||'dusk';
+if(q.get('tall')==='1') document.body.classList.add('tall');
+if(q.get('bare')==='1') document.body.classList.add('bare');
+const clear=q.get('clear')==='1'; if(clear){document.body.classList.add('clear');document.documentElement.style.background='transparent';}
+const T={
+ dusk:{sky:['#e9a878','#f6cfa2','#fdeedb'],sun:'#fff6e2',halo:'#ffd9a4',m:['#dcb08c','#c08d69','#94674b','#5d3d2d'],road:'#4a342a',lane:'#ffe9cf',
+   pad:['#6a5140','#33251d','#1a120e'],band:['#a9805f','#7a583f','#4b3324'],low:['#3d2c22','#1d1410','#0c0806'],amb:'#ff9a4d',amb2:'#ffd0a0',cl:'#ffb27a',trim:'#2a1d16',leather:['#6b4a36','#3b271b','#170e09'],spill:'#ffcf9c'},
+ day:{sky:['#7fb3ea','#bcd9f5','#f1f7fd'],sun:'#ffffff',halo:'#ffffff',m:['#c0d3e6','#97b2cb','#6b8aa6','#3f5a74'],road:'#4b5764',lane:'#ffffff',
+   pad:['#5c6674','#2b313b','#15181e'],band:['#c9d1db','#98a4b3','#5f6b7a'],low:['#333a45','#181c22','#0a0c0f'],amb:'#3f8cff',amb2:'#a9d0ff',cl:'#8fc0ff',trim:'#1f242c',leather:['#4a525e','#272c34','#0e1014'],spill:'#cfe3ff'},
+ night:{sky:['#05071c','#121a4c','#46408f'],sun:'#dfe3ff',halo:'#6a62d8',m:['#2b2a66','#1f1f52','#15163d','#0b0c26'],road:'#14163a',lane:'#9fa6ff',
+   pad:['#2b2c4b','#14152a','#090a16'],band:['#3f3b78','#2a2856','#191934'],low:['#1a1b34','#0d0e1d','#05060d'],amb:'#8b6bff',amb2:'#cbb9ff',cl:'#8fa0ff',trim:'#0c0d1c',leather:['#33345a','#191a31','#08080f'],spill:'#6d5cff'}}[name];
+// display position in the 2400x1350 scene. The same numbers are used by .cockpit in site.css.
+const tall=q.get('tall')==='1', bare=q.get('bare')==='1';
+const D=wide?(tall?{x:935,y:575,w:1130}:{x:868,y:560,w:1290}):{x:935,y:470,w:1130};
+const stars=name==='night'?Array.from({length:120},(_,i)=>`<circle cx="${(i*197.3)%2400}" cy="${(i*83.7)%430}" r="${1+(i%3)*.7}" fill="#fff" opacity="${.18+(i%6)*.12}"/>`).join(''):'';
+const fins=(x,y,w,n,dir)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*w/n} ${y} l${dir*9} 34" stroke="#000" stroke-opacity=".55" stroke-width="5"/><path d="M${x+i*w/n+4} ${y} l${dir*9} 34" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>`).join('');
+document.getElementById('w').innerHTML=`
+<svg viewBox="0 0 2400 1350" xmlns="http://www.w3.org/2000/svg"><defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.sky[0]}"/><stop offset=".6" stop-color="${T.sky[1]}"/><stop offset="1" stop-color="${T.sky[2]}"/></linearGradient>
+ <radialGradient id="sun" cx="1010" cy="392" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${T.sun}"/><stop offset=".07" stop-color="${T.sun}" stop-opacity=".96"/><stop offset=".12" stop-color="${T.halo}" stop-opacity=".7"/><stop offset="1" stop-color="${T.halo}" stop-opacity="0"/></radialGradient>
+ ${T.m.map((c,i)=>`<linearGradient id="m${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${T.sky[2]}" stop-opacity="${[.55,.6,.8,1][i]}"/></linearGradient>`).join('')}
+ <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.road}" stop-opacity=".45"/><stop offset="1" stop-color="${T.road}"/></linearGradient>
+ ${['pad','band','low','leather'].map(k=>`<linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T[k][0]}"/><stop offset=".42" stop-color="${T[k][1]}"/><stop offset="1" stop-color="${T[k][2]}"/></linearGradient>`).join('')}
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="${T.sky[2]}" stop-opacity=".75"/><stop offset=".62" stop-color="${T.sky[2]}" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="amb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${T.amb}" stop-opacity=".1"/><stop offset=".22" stop-color="${T.amb}"/><stop offset=".5" stop-color="${T.amb2}"/><stop offset=".8" stop-color="${T.amb}"/><stop offset="1" stop-color="${T.amb}" stop-opacity=".1"/></linearGradient>
+ <radialGradient id="refl" cx="1010" cy="640" r="760" gradientTransform="matrix(1 0 0 .16 0 538)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${T.sky[2]}" stop-opacity=".5"/><stop offset="1" stop-color="${T.sky[2]}" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cl" cx=".35" cy=".45" r=".8"><stop offset="0" stop-color="${T.cl}" stop-opacity=".5"/><stop offset="1" stop-color="${T.cl}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d7079"/><stop offset=".16" stop-color="${T.leather[0]}"/><stop offset=".5" stop-color="${T.leather[1]}"/><stop offset="1" stop-color="${T.leather[2]}"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd4"/><stop offset=".5" stop-color="#6e727c"/><stop offset="1" stop-color="#2c2e34"/></linearGradient>
+ <radialGradient id="vig" cx="1300" cy="700" r="1500" gradientUnits="userSpaceOnUse"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+ <filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b6"><feGaussianBlur stdDeviation="5"/></filter><filter id="b20" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="22"/></filter><filter id="b40" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="34"/></filter>
+</defs>
+${clear?'':`<rect width="2400" height="760" fill="url(#sky)"/>${stars}<rect width="2400" height="760" fill="url(#sun)"/>
+<g filter="url(#b3)">
+ <path d="M0 462C70 440 120 402 172 398S270 446 334 440S452 352 520 338S640 424 700 430S800 380 862 372S956 428 1012 432S1130 372 1192 360S1330 440 1404 446S1530 366 1592 352S1730 432 1792 440S1930 384 1992 372S2110 424 2182 430S2330 380 2400 360V760H0Z" fill="url(#m0)"/>
+ <path d="M0 520 C190 450 330 500 520 446 S820 520 1010 486 S1370 430 1600 492 S2080 440 2400 500 V760 H0Z" fill="url(#m1)"/>
+ <path d="M0 576 C260 520 520 570 800 540 S1240 560 1480 536 S2060 520 2400 566 V760 H0Z" fill="url(#m2)"/>
+ <path d="M0 622 C360 590 760 612 1010 604 S1800 590 2400 616 V760 H0Z" fill="${T.m[3]}"/>
+ <path d="M978 604 H1042 L1500 780 H470 Z" fill="url(#road)"/><path d="M1006 606 H1014 L1030 660 H996Z M990 676 H1034 L1052 760 H968Z" fill="${T.lane}" opacity=".7"/>
+</g>`}
+<!-- roof, pillars, mirror -->
+<path d="M0 0H2400V84C1900 150 500 150 0 84Z" fill="${T.trim}"/><path d="M0 84C500 150 1900 150 2400 84V96C1900 164 500 164 0 96Z" fill="#fff" opacity=".1"/>
+<path d="M0 0H300L96 700H0Z" fill="${T.trim}"/><path d="M300 0L96 700H112L322 0Z" fill="#fff" opacity=".12"/><path d="M2400 0H2130L2320 700H2400Z" fill="${T.trim}"/>
+<g><rect x="1196" y="96" width="22" height="46" rx="9" fill="#0b0b0d"/><rect x="1050" y="128" width="314" height="86" rx="34" fill="#0b0b0d"/><rect x="1060" y="137" width="294" height="68" rx="27" fill="url(#sky)" opacity=".55"/><path d="M1078 146H1240L1190 196H1066Z" fill="#fff" opacity=".14"/></g>
+<!-- dash top pad -->
+<path d="M0 708C420 640 820 622 1200 620S1980 640 2400 708V1350H0Z" fill="url(#pad)"/><path d="M0 708C420 640 820 622 1200 620S1980 640 2400 708" fill="none" stroke="url(#edge)" stroke-width="5"/><rect width="2400" height="900" fill="url(#refl)" y="600"/>
+<!-- light trim band with vents -->
+<path d="M0 836C420 768 820 750 1200 748S1980 768 2400 836V952C1980 884 1580 866 1200 864S420 884 0 952Z" fill="url(#band)"/><path d="M0 836C420 768 820 750 1200 748S1980 768 2400 836" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+<path d="M20 866C420 802 820 786 1200 784S1980 802 2380 866L2380 900C1980 838 1580 820 1200 818S420 838 20 900Z" fill="#050506" opacity=".82"/><g>${fins(110,824,700,26,-1)}${fins(2030,808,330,12,1)}</g>
+<!-- ambient strip -->
+<path d="M0 960C420 892 820 874 1200 872S1980 892 2400 960" fill="none" stroke="url(#amb)" stroke-width="30" filter="url(#b20)" opacity=".95"/>
+<!-- lower dash -->
+<path d="M0 960C420 892 820 874 1200 872S1980 892 2400 960V1350H0Z" fill="url(#low)"/><path d="M0 960C420 892 820 874 1200 872S1980 892 2400 960" fill="none" stroke="url(#amb)" stroke-width="6"/>
+<path d="M0 960C420 892 820 874 1200 872S1980 892 2400 960V1010C1980 942 1580 924 1200 922S420 942 0 1010Z" fill="url(#amb)" opacity=".13"/>
+<path d="M0 1044C420 976 820 958 1200 956S1980 976 2400 1044" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3" stroke-dasharray="13 11"/>
+<!-- console -->
+<path d="M1000 1350C1012 1218 1062 1150 1180 1142H1850C1968 1150 2018 1218 2030 1350Z" fill="url(#leather)"/><path d="M1000 1350C1012 1218 1062 1150 1180 1142H1850C1968 1150 2018 1218 2030 1350" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/>
+<rect x="1150" y="1196" width="470" height="200" rx="44" fill="#050506"/><rect x="1150" y="1196" width="470" height="200" rx="44" fill="none" stroke="url(#amb)" stroke-width="3" opacity=".7"/>
+<g transform="translate(1790 1262)"><ellipse rx="86" ry="52" fill="#050506"/><ellipse rx="72" ry="42" cy="-10" fill="url(#metal)"/><ellipse rx="58" ry="32" cy="-14" fill="#1a1b20"/><path d="M0 -34V-22" stroke="${T.amb2}" stroke-width="5" stroke-linecap="round"/></g>
+<!-- cluster -->
+<g><rect x="196" y="700" width="640" height="196" rx="42" fill="#060608"/><rect x="196" y="700" width="640" height="196" rx="42" fill="url(#cl)"/><rect x="197.500" y="701.500" width="637" height="193" rx="41" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.500"/>
+ <path d="M280 850A72 72 0 1 1 408 850" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10" stroke-linecap="round"/><path d="M280 850A72 72 0 0 1 344 742" fill="none" stroke="${T.amb2}" stroke-width="10" stroke-linecap="round"/><text x="344" y="834" font-family="Hanken Grotesk,Segoe UI" font-size="58" font-weight="700" fill="#fff" text-anchor="middle">${name==='dusk'?48:name==='day'?68:42}</text>
+ <path d="M500 868C540 820 560 800 600 790S690 760 720 726" fill="none" stroke="${T.amb2}" stroke-width="9" stroke-linecap="round"/><path d="M470 806H770M560 720V880M668 712V884" stroke="#fff" stroke-opacity=".12" stroke-width="4"/><circle cx="600" cy="790" r="11" fill="#fff"/></g>
+</svg>
+<div class="display" style="--x:${D.x}px;--y:${D.y}px;--w:${D.w}px;--spill:${T.spill}"><div class="glow"></div><div class="body3d"><div class="glass"><img src="${q.get('img')||'../assets/img/car-ux/screens/sand-home.jpg'}" alt=""></div></div></div>
+<svg viewBox="0 0 2400 1350" xmlns="http://www.w3.org/2000/svg" style="filter:blur(2.2px)">
+ <!-- steering wheel, nearest to the camera so slightly soft -->
+ <g transform="translate(486 1330)"><path d="M-468 0A468 452 0 0 1 468 0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="104" filter="url(#b40)"/><path d="M-452 40A452 440 0 0 1 452 40" fill="none" stroke="url(#rim)" stroke-width="82"/><path d="M-489 40A489 477 0 0 1 489 40" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4"/>
+ <path d="M-420 60C-330 -40 -240 -76 -150 -84H150C240 -76 330 -40 420 60V120H-420Z" fill="url(#leather)"/><path d="M-396 30C-318 -52 -238 -84 -150 -92H150C238 -84 318 -52 396 30" fill="none" stroke="url(#metal)" stroke-width="9" opacity=".8"/>
+ <rect x="-136" y="-150" width="272" height="240" rx="92" fill="#111216"/><rect x="-134" y="-148" width="268" height="236" rx="90" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3"/><circle cy="-52" r="30" fill="none" stroke="url(#metal)" stroke-width="7"/>
+ ${[-1,1].map(s=>`<rect x="${s*250-58}" y="-46" width="116" height="58" rx="26" fill="#0a0a0d" stroke="#fff" stroke-opacity=".14" stroke-width="2"/><circle cx="${s*250-26}" cy="-17" r="7" fill="${T.amb2}" opacity=".8"/><circle cx="${s*250+26}" cy="-17" r="7" fill="#fff" opacity=".5"/>`).join('')}</g>
+</svg>
+<svg viewBox="0 0 2400 1350" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="v2" cx="1420" cy="720" r="1560" gradientUnits="userSpaceOnUse"><stop offset=".48" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient></defs><rect width="2400" height="1350" fill="url(#v2)"/></svg>
+<div class="grain"></div>`;
+</script>
+</body>
+</html>

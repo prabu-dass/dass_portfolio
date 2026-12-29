@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car centre display: UX and visual design, by Prabu Dass</title>
+  <meta name="description" content="Case study: 14 screens for a car's centre display, from home and navigation to calls and settings, in three looks that share one layout.">
+  <link rel="canonical" href="https://prabudass-portfolio.netlify.app/car-display.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Car centre display: UX and visual design, by Prabu Dass">
+  <meta property="og:description" content="Case study: 14 screens for a car's centre display, from home and navigation to calls and settings, in three looks that share one layout.">
+  <meta property="og:url" content="https://prabudass-portfolio.netlify.app/car-display.html">
+  <meta property="og:image" content="https://prabudass-portfolio.netlify.app/assets/img/share/car-display.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c0d1c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap"></noscript>
+</head>
+<body class="case-car">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar-in">
+      <a class="logo" href="index.html" aria-label="Prabu Dass, home">Prabu <b><i>D</i>ass</b></a>
+      <nav class="nav" id="menu" aria-label="Main">
+        <ul>
+          <li class="only-sheet"><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html" aria-current="page">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-main btn-s" href="#contact">Hire me</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <div class="scrim" aria-hidden="true"></div>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap">
+        <h1>Car centre display</h1>
+        <p class="lede">The screen in the middle of a car: home, navigation, media, phone, apps and settings. One layout, drawn in three looks.</p>
+        <dl class="facts" style="margin-top: clamp(22px, 2.6vw, 40px)">
+          <div><dt>Type</dt><dd>In-vehicle UX</dd></div>
+          <div><dt>My role</dt><dd>Screen layouts, user flows and visual design</dd></div>
+          <div><dt>Made</dt><dd>14 screens in three looks</dd></div>
+          <div><dt>Display sizes</dt><dd>16:9 and ultra-wide 8:3</dd></div>
+        </dl>
+      </div>
+      <div class="cockpit">
+        <img class="drive" data-drive src="assets/img/motion/drive-night.svg" width="2400" height="760" alt="" decoding="async">
+          <picture><source media="(max-width: 700px)" srcset="assets/img/cases/car/cabin-night-tall-900.webp"><img src="assets/img/cases/car/cabin-night-2000.webp" srcset="assets/img/cases/car/cabin-night-1200.webp 1200w, assets/img/cases/car/cabin-night-2000.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" decoding="async"></picture>
+        <span class="disp is-wide"><span><img src="assets/img/cases/car/glass-dark-960.webp" srcset="assets/img/cases/car/glass-dark-480.webp 480w, assets/img/cases/car/glass-dark-960.webp 960w, assets/img/cases/car/glass-dark-1920.webp 1920w" sizes="(max-width: 700px) 92vw, 54vw" width="1920" height="720" alt="Ultra-wide home screen at night: clock, weather, music, navigation and radio" fetchpriority="high" decoding="async"></span></span>
+      </div>
+    </header>
+
+    <section class="part" aria-labelledby="problem">
+      <div class="wrap part-grid">
+        <h2 id="problem">The problem</h2>
+        <div>
+          <p class="big">A driver gives this screen a moment, not their attention.</p>
+          <div class="cols">
+            <div><b>Too much to carry</b><p>Speed, directions, music, calls, climate and settings all share one screen.</p></div>
+            <div><b>No time to search</b><p>Each one has to be found without hunting and read without staring.</p></div>
+            <div><b>A look that can change</b><p>The style should be able to change without asking drivers to learn the layout again.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="role">
+      <div class="wrap part-grid">
+        <h2 id="role">My role</h2>
+        <div>
+          <p class="big">I defined the layouts, the flows between screens and the visual design.</p>
+          <ul class="checks">
+            <li>Structure: what goes on the home screen and what gets a screen of its own</li>
+            <li>User flows between the six main areas</li>
+            <li>Three visual directions: Sand, Blue and Glass</li>
+            <li>The wide 8:3 version, in light and dark</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process" style="margin-bottom: clamp(26px, 3vw, 46px)">The process</h2>
+        <ol class="steps">
+          <li class="step stack">
+            <div class="step-text"><h3>Give everything a fixed place</h3><p>Every part has one place and keeps it, whatever screen is open. A hand that knows the place doesn't need the eye.</p></div>
+            <div>
+              <div class="pins">
+                <span class="frame" style="aspect-ratio: 16 / 9"><img src="assets/img/cases/car/sand-home-1280.webp" srcset="assets/img/cases/car/sand-home-640.webp 640w, assets/img/cases/car/sand-home-1280.webp 1280w" sizes="(max-width: 1440px) 92vw, 1328px" width="1280" height="720" alt="Sand home screen with five numbered parts" loading="lazy" decoding="async"></span>
+                <span class="pin" style="--l: 3.4%; --t: 3.6%" aria-hidden="true">1</span>
+                <span class="pin" style="--l: 10.6%; --t: 17%" aria-hidden="true">2</span>
+                <span class="pin" style="--l: 98.2%; --t: 13%" aria-hidden="true">3</span>
+                <span class="pin" style="--l: 42%; --t: 79%" aria-hidden="true">4</span>
+                <span class="pin" style="--l: 98.2%; --t: 73%" aria-hidden="true">5</span>
+              </div>
+              <ol class="pin-notes">
+                <li><span><b>The rail</b><span>Six destinations on the driver's side, one tap away from every screen.</span></span></li>
+                <li><span><b>Speed</b><span>The largest number, with driver-assist status right beside it.</span></span></li>
+                <li><span><b>Next turn</b><span>Only the next step and a small map. The full map has its own screen.</span></span></li>
+                <li><span><b>Music</b><span>Play, skip and like, without opening the media screen.</span></span></li>
+                <li><span><b>Climate</b><span>Driver and passenger temperature side by side.</span></span></li>
+              </ol>
+            </div>
+          </li>
+          <li class="step stack">
+            <div class="step-text"><h3>Make the most important thing the biggest</h3><p>Each screen has one job, so each screen has one thing that wins.</p></div>
+            <div class="shots">
+              <figure class="half-m"><span class="frame r-16x9"><img src="assets/img/cases/car/blue-home-speed-624.webp" srcset="assets/img/cases/car/blue-home-speed-360.webp 360w, assets/img/cases/car/blue-home-speed-624.webp 624w" sizes="(max-width: 640px) 44vw, 46vw" width="624" height="351" alt="Speed in large digits" loading="lazy" decoding="async"></span><figcaption><b>Driving:</b> the speed</figcaption></figure>
+              <figure class="half-m"><span class="frame r-16x9"><img src="assets/img/cases/car/sand-turn-512.webp" srcset="assets/img/cases/car/sand-turn-360.webp 360w, assets/img/cases/car/sand-turn-512.webp 512w" sizes="(max-width: 640px) 44vw, 46vw" width="512" height="288" alt="Distance to the next turn in large digits" loading="lazy" decoding="async"></span><figcaption><b>Navigating:</b> the distance to the next turn</figcaption></figure>
+              <figure class="half-m"><span class="frame r-16x9"><img src="assets/img/cases/car/blue-call-560.webp" srcset="assets/img/cases/car/blue-call-360.webp 360w, assets/img/cases/car/blue-call-560.webp 560w" sizes="(max-width: 640px) 44vw, 46vw" width="560" height="315" alt="Active call with a red end button in the centre" loading="lazy" decoding="async"></span><figcaption><b>On a call:</b> who it is and how to end it</figcaption></figure>
+              <figure class="half-m"><span class="frame r-16x9"><img src="assets/img/cases/car/sand-play-800.webp" srcset="assets/img/cases/car/sand-play-360.webp 360w, assets/img/cases/car/sand-play-800.webp 800w" sizes="(max-width: 640px) 44vw, 46vw" width="800" height="450" alt="Song title and a large play button" loading="lazy" decoding="async"></span><figcaption><b>Listening:</b> the song and play</figcaption></figure>
+            </div>
+          </li>
+          <li class="step stack">
+            <div class="step-text"><h3>Change the look, keep the layout</h3><p>Sand is warm and quiet, with landscape wallpapers. Blue is bright, with a status bar on every screen. The rail, the order and the controls stay where they were.</p></div>
+            <div class="shots">
+              <figure><span class="frame r-16x9"><img src="assets/img/cases/car/sand-settings-1280.webp" srcset="assets/img/cases/car/sand-settings-640.webp 640w, assets/img/cases/car/sand-settings-1280.webp 1280w" sizes="(max-width: 640px) 92vw, 46vw" width="1280" height="720" alt="Settings in the Sand look" loading="lazy" decoding="async"></span><figcaption>Settings in Sand</figcaption></figure>
+              <figure><span class="frame r-16x9"><img src="assets/img/cases/car/blue-phone-1280.webp" srcset="assets/img/cases/car/blue-phone-640.webp 640w, assets/img/cases/car/blue-phone-1280.webp 1280w" sizes="(max-width: 640px) 92vw, 46vw" width="1280" height="720" alt="Phone in the Blue look" loading="lazy" decoding="async"></span><figcaption>Phone in Blue</figcaption></figure>
+            </div>
+          </li>
+          <li class="step stack">
+            <div class="step-text"><h3>Stretch it for a wide screen</h3><p>On an 8:3 display the rail becomes a dock along the bottom, and volume gets a permanent place in it. Glass comes in light for the day and dark for the night.</p></div>
+            <div class="shots">
+              <figure class="full"><span class="frame" style="aspect-ratio: 8 / 3"><img src="assets/img/cases/car/glass-light-960.webp" srcset="assets/img/cases/car/glass-light-480.webp 480w, assets/img/cases/car/glass-light-960.webp 960w, assets/img/cases/car/glass-light-1920.webp 1920w" sizes="(max-width: 1440px) 92vw, 1328px" width="1920" height="720" alt="Glass home screen in light mode" loading="lazy" decoding="async"></span></figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cabin-tool" id="screens" aria-labelledby="screens-title" data-look="dusk" data-cockpit>
+      <div class="wrap controls">
+        <h2 id="screens-title">The screens, in the car</h2>
+        <div class="tabs" role="group" aria-label="Choose a look">
+          <button type="button" aria-pressed="true" data-look="dusk">Sand</button>
+          <button type="button" aria-pressed="false" data-look="day">Blue</button>
+          <button type="button" aria-pressed="false" data-look="night">Glass</button>
+        </div>
+      </div>
+      <div class="cockpit">
+        <img class="drive" data-drive src="assets/img/motion/drive-dusk.svg" width="2400" height="760" alt="" loading="lazy" decoding="async">
+          <picture><source media="(max-width: 700px)" srcset="assets/img/cases/car/cabin-dusk-tall-900.webp"><img data-cabin src="assets/img/cases/car/cabin-dusk-2000.webp" srcset="assets/img/cases/car/cabin-dusk-1200.webp 1200w, assets/img/cases/car/cabin-dusk-2000.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"></picture>
+        <span class="disp"><span><img src="assets/img/cases/car/sand-home-1280.webp" srcset="assets/img/cases/car/sand-home-640.webp 640w, assets/img/cases/car/sand-home-1280.webp 1280w" sizes="(max-width: 700px) 92vw, 47vw" width="1280" height="720" alt="Home screen in the Sand look, on the car&#x27;s centre display" data-screen loading="lazy" decoding="async"></span></span>
+      </div>
+      <div class="parts">
+        <div class="tabs" role="group" aria-label="Choose a screen">
+          <button type="button" aria-pressed="true" data-part="home">Home</button>
+          <button type="button" aria-pressed="false" data-part="navigation">Navigation</button>
+          <button type="button" aria-pressed="false" data-part="media">Media</button>
+          <button type="button" aria-pressed="false" data-part="phone">Phone</button>
+          <button type="button" aria-pressed="false" data-part="apps">Apps</button>
+          <button type="button" aria-pressed="false" data-part="settings">Settings</button>
+          <button type="button" aria-pressed="false" data-part="dark" data-for="glass" hidden>Dark</button>
+          <button type="button" aria-pressed="false" data-part="light" data-for="glass" hidden>Light</button>
+        </div>
+        <button class="btn btn-line btn-s" type="button" data-note data-image="assets/img/cases/car/sand-home-1280.webp" data-title="Sand: Home">See this screen large</button>
+      </div>
+    </section>
+
+    <section class="part outcome" aria-labelledby="result">
+      <div class="wrap part-grid">
+        <h2 id="result">The result</h2>
+        <div>
+          <p class="big">14 finished screens that look different and work the same.</p>
+          <div class="cols">
+            <div><b>Three looks, one layout</b><p>Six core screens in Sand and in Blue, plus the wide home screen in light and dark.</p></div>
+            <div><b>Two display sizes</b><p>The same structure holds on a 16:9 display and on an ultra-wide 8:3 one.</p></div>
+            <div><b>Room for the driver's taste</b><p>Settings cover wallpaper, text size, brightness, dark mode and the colour of the cabin light.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="plato.html"><span class="wrap"><span><span>Next case study</span><b>Plato</b></span><img src="assets/img/cases/plato/office-1000.webp" width="1848" height="1232" alt="" loading="lazy" decoding="async"></span></a>
+  </main>
+
+  <!-- Contact -->
+  <section class="hire" id="contact" aria-labelledby="hire-title">
+    <div class="wrap section">
+      <img class="plane" src="assets/img/motion/plane.svg" width="560" height="220" alt="" loading="lazy" decoding="async">
+      <h2 id="hire-title">Designing for a screen nobody can stare at?</h2>
+      <p class="lede" style="max-width: 52ch; margin-top: 20px">Send a short note with what you need. The buttons open an email with the right questions already in it.</p>
+      <div class="ways">
+        <div class="way way-1">
+          <h3>Freelance project</h3>
+          <p>Product screens, a design system, a website, a brand or a launch video. Useful to include:</p>
+          <ul>
+            <li>What you are building and who it is for</li>
+            <li>What you need from me</li>
+            <li>Your timeline and budget range</li>
+          </ul>
+          <a class="btn btn-main" href="mailto:prabudass@proton.me?subject=Freelance%20project&amp;body=Hi%20Prabu%2C%0A%0AWhat%20we%20are%20building%20and%20who%20it%20is%20for%3A%0A%0AWhat%20we%20need%3A%0A%0ATimeline%3A%0A%0ABudget%20range%3A%0A">Email me about a project</a>
+        </div>
+        <div class="way way-2">
+          <h3>Full-time role</h3>
+          <p>UI/UX lead, product designer or a senior design role. Useful to include:</p>
+          <ul>
+            <li>The role and the team</li>
+            <li>Location, or remote</li>
+            <li>A link to the job description</li>
+          </ul>
+          <a class="btn btn-light" href="mailto:prabudass@proton.me?subject=Full-time%20role&amp;body=Hi%20Prabu%2C%0A%0ARole%20and%20team%3A%0A%0ALocation%20or%20remote%3A%0A%0AJob%20description%20link%3A%0A">Email me about a role</a>
+        </div>
+      </div>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:prabudass@proton.me">prabudass@proton.me</a><button class="copy" type="button" data-copy="prabudass@proton.me">Copy address</button></li>
+        <li><span>Phone</span><a href="tel:+919626441750">+91 96264 41750</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/prabu-dass/" target="_blank" rel="noopener">in/prabu-dass</a></li>
+        <li><span>Based in</span><strong>Chennai, India</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Prabu Dass</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="viewer" aria-label="Viewer">
+    <div class="viewer-stage"></div>
+    <div class="viewer-bar"><p></p><button class="btn btn-light btn-s" type="button">Close</button></div>
+  </dialog>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

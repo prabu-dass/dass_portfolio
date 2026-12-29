@@ -1,4 +1,82 @@
-# Prabu Dass Portfolio — Audit, Research & Design Direction
+# Prabu Dass portfolio: design notes
+
+**Part A** describes the website as it is now (December 2026). **Part B** is the older record: the audit of the first website, the research, and the October 2026 design that Part A replaced.
+
+---
+
+# Part A. The December 2026 redesign
+
+## Why it changed
+
+The October site showed the work in a plain way. It opened with a name and a list, gave the three disciplines equal space, and had no page for a single project.
+
+The order is now fixed: UI/UX and product design first, brand and graphic design second, animation third. A visitor who stays ten seconds should leave knowing one thing: this person designs products.
+
+## The idea
+
+**A designer at a desk, with the real work on it.** The hero has the 3D portrait behind a desk. On the desk are four objects: a laptop with Log2Base2, a car display, the Plato brand book and phones with PrankPop. Each object is a link to its case study.
+
+When nobody moves the mouse, a small cursor visits the four objects one after another, the way a design tool shows a teammate's cursor. The head looks along. That is the one moment of movement in the hero that nobody asked for. Everything else answers the visitor.
+
+Below the hero, each case study has its own room with its own light: Log2Base2 blue, a car cabin at dusk, the dark Plato office, the purple and orange of PrankPop. The colours come from the projects, not from the portfolio.
+
+## Tokens
+
+| Token | Hex | Use |
+|---|---|---|
+| `--paper` | `#ECEEF4` | Page background, cool and light |
+| `--ink` | `#14152B` | Text, dark sections |
+| `--indigo` | `#4A3FE0` | Brand colour, main button, links |
+| `--lilac` | `#B9B3FF` | Links and marks on dark sections |
+| `--skin` | `#FFB173` | The portrait's own colour, used in small marks and animations |
+| `--slate` | `#535870` | Second-level text |
+
+**Type.** Anek Latin for headings: heavy, a little condensed, and drawn as part of a family that also covers Tamil. Hanken Grotesk for reading. Headings are sentence case. There are no all-caps labels.
+
+**Depth.** The name in the hero has a solid edge, like a cut letter. Buttons have a lit top and a darker foot, and they press down. Shadows fall downward from one light above.
+
+## A case study page
+
+Every case study answers the same five questions in the same order, so a recruiter can compare them: **the problem, my role, the process, the screens, the result.**
+
+- Numbers appear only on the process steps, because that is the only real sequence.
+- The result says what exists now, in plain words. Numbers on the site: "700K+ learners" for Log2Base2, "250+" animation and motion projects, and "20+ pranks" and "100+ downloads" for PrankPop (Google Play, 29 December 2026).
+- The Plato page shows the identity, the brand hub and the videos.
+
+## Vector animation
+
+Nineteen small SVG films in `assets/img/motion/`. Each one explains something on its page:
+
+| Animation | Where | What it says |
+|---|---|---|
+| Bubble sort in an aquarium | Log2Base2 | How the product teaches: code you can watch |
+| Road at dusk, day and night | Car display | The windscreen moves, the display stays readable |
+| Files flying into a hub | Plato | The problem and the answer in one picture |
+| Phone rings, then "Pranked!" | PrankPop | What the app does, in five seconds |
+| Pop the mascot | PrankPop | The app's own character |
+| Real time and fake time | PrankPop | The first version of the app |
+| Wireframe becomes a screen | Home, product work | What a product designer does |
+| Pen draws a "D" | Home, brand | A logo is built point by point |
+| Ball on a timeline | Home, film | Keyframes |
+| Five step pictures | UI/UX, How I work | One picture for each step |
+| One clear button, three screens | UI/UX | "Make the next step obvious" |
+| One mark in three sizes | Graphic design | "Sixteen pixels and six metres" |
+| Paper plane | Contact | A message on its way |
+
+They are vector, so they stay sharp at any size and weigh a few KB each. With "reduce motion" on, each one shows a finished still picture.
+
+## Contact
+
+Two doors, because the two kinds of visitor need different things: one button for a freelance project, one for a full-time role. Each opens an email with the subject already written. The address can also be copied. "Hire me" in the header goes to this part from every page.
+
+## Phones
+
+The phone layout is its own design, not a squeezed desktop. The name fills the width, the buttons come before the portrait, and the four projects sit on the desk within reach of a thumb. The car cabin uses a taller drawing. Videos have a lighter copy for phones.
+
+---
+
+# Part B. The older record (October 2026)
+
 
 ## 1. Audit of the existing site
 
@@ -12,8 +90,6 @@ Source: `github.com/prabu-dass/dass_portfolio` (commit `ffd8d06`), live at `prab
 |---|---|---|
 | Visual identity | Dark background, purple gradient circles, purple pill tags. Reads as a common template. | **Replace.** Keep the indigo "D" as a quiet nod to the old mark. |
 | Typography | One geometric sans used for everything, many ALL-CAPS headings, no scale. | **Replace** with a two-family system and a defined scale. |
-| Messaging | "7+ years", jokey hobby lines ("now it won't leave me alone!"). Doesn't match resume (8 years, UI/UX Lead). | **Rewrite** from resume + case-study facts. |
-| Experience | Two entries only, says "Co-founder" at Log2Base2 (resume says Senior Graphic Designer & Animator). Missing BlueBinaries and Encipher Health. Section is near-invisible until its scroll animation fires. | **Rebuild** from resume (resume is treated as the newer source). |
 | Projects | Strong, real work: 9 UI/UX case studies, ~14 identity/graphic pieces, 3D ads, marketing videos, 10 YouTube ads. Presented as identical cards with pill tags; branding and graphic design pages duplicate each other. | **Retain all work**, regroup into 3 disciplines, vary layouts. |
 | Case studies | Good written depth (overview, challenge, role, decisions, outcome). | **Retain substance**, tighten copy, restructure. |
 | Assets | ~1.5 GB, mostly GIFs of 10–52 MB each; 64 MB showreel loaded on the home page. | **Optimise.** Re-encode stills to JPEG/PNG ≤1600 px, drop huge GIFs (stills kept), load video only on demand. |
@@ -30,7 +106,7 @@ Live screenshots of the WebGL-heavy references mostly captured preloaders — it
 
 | Site | Why it works | Takeaway for this build |
 |---|---|---|
-| **Bruno Simon** (bruno-simon.com) | The portfolio *is* the demo — a drivable 3D world proves his skill instantly. | Prove craft through the medium itself. For Prabu that's motion and type, not WebGL. |
+| **Bruno Simon** (bruno-simon.com) | The portfolio *is* the demo — a drivable 3D world proves the skill at once. | Prove craft through the medium itself. For Prabu that's motion and type, not WebGL. |
 | **Dennis Snellenberg** (dennissnellenberg.com) | Huge name type, magnetic buttons, smooth page transitions, very few colours. | One confident type gesture beats many effects. |
 | **Rauno Freiberg** (rauno.me) | Interaction details as the content; tiny, precise motion. | Micro-interactions should explain state, not decorate. |
 | **Aristide Benoist** (aristidebenoist.com) | Editorial grid, large imagery, transitions that keep spatial continuity. | Let images lead; transitions should connect pages. |

@@ -1,140 +1,143 @@
-# Prabu Dass — Portfolio
+# Prabu Dass, portfolio
 
-A four-page static portfolio: **Home**, **UI/UX Design**, **Graphic Design** and **Video & Animation**.
-Hand-written HTML, one CSS file, one small JavaScript file. No framework, no build step, no runtime dependencies (Google Fonts only).
+A static portfolio for UI/UX and product design first, brand and graphic design second, animation third.
+Plain HTML, one CSS file and one small JavaScript file. No framework, no build step. The only outside service is Google Fonts.
 
-Design rationale, the audit of the old site and the reference research are in [`docs/01-audit-research-design.md`](docs/01-audit-research-design.md).
+The reasons behind the design are in [`docs/01-audit-research-design.md`](docs/01-audit-research-design.md). Test and speed results are in [`docs/02-testing.md`](docs/02-testing.md).
 
-## Project structure
+## Pages
+
+| File | What it is |
+|---|---|
+| `index.html` | Home: the desk hero, four case studies, more product work, brand, film, experience, about, contact |
+| `ui-ux.html` | All UI/UX work. The four case studies on top, six shorter projects that open in place |
+| `log2base2.html`, `car-display.html`, `plato.html`, `prankpop.html` | Case studies. Each has the problem, my role, the process, the screens and the result, in that order |
+| `graphic-design.html` | Identities, logos, posters, icons |
+| `video-animation.html` | Showreel, films, reels, 3D |
+| `404.html` | Shown by Netlify for a missing page |
+
+## Folders
 
 ```
-portfolio/
-├── index.html                Home
-├── ui-ux.html                UI/UX Design (case studies)
-├── graphic-design.html       Graphic Design
-├── video-animation.html      Video & Animation (dark theme)
-├── 404.html                  Not-found page (Netlify serves it automatically)
-├── netlify.toml              Publish settings + redirects from the old site's URLs
-├── robots.txt, sitemap.xml, favicon.ico
-├── assets/
-│   ├── css/main.css          Design tokens → base → layout → components → pages → motion
-│   ├── js/main.js            Header, nav indicator, mobile menu, reveals, hero type, video modal
-│   ├── img/                  Optimised images (JPEG q80, max 1600px; PNG only where transparent)
-│   │   ├── ui_ux/  graphic-design/  animation/  2danimation/  site/
-│   │   ├── posters/          Frames captured from the videos, used as poster images
-│   │   ├── og-image.jpg      Social share image (1200×630)
-│   │   └── favicon.svg
-│   └── video/                MP4s, loaded only when someone presses play
-├── docs/                     Audit, research and design direction
-└── tools/                    Local helpers (not needed in production)
-    ├── serve.ps1             Local static server with video seeking support
-    ├── optimize-assets.ps1   Resize/compress new images, copy videos
-    ├── check-links.ps1       Verifies every local file and #anchor reference
-    ├── capture-posters.html  Grabs a video frame as a poster image
-    ├── car-mockup.html       In-car cabin scene that shows a UI screen on the centre display
-    └── render-car-mockups.ps1  Renders every car screen into car-mockup.html and saves JPEGs
+assets/
+  css/site.css            All styles. The section list is at the top of the file
+  js/site.js              Header, menu, 3D head, car display, video and picture viewer, copy button
+  img/cases/              Screens for the case studies (l2b2, car, plato, prank, web), in WebP
+  img/r/                  Smaller copies of the older pictures, in WebP
+  img/motion/             Vector animations. Each one is a single SVG file
+  img/share/              The picture that shows when a page is shared (1200 x 630)
+  img/ui_ux, graphic-design, animation, 2danimation, posters, site, tiltopia, prank-time, car-ux
+                          The original pictures
+  video/                  MP4 files. They load only when someone presses play
+docs/                     Design notes and test results
+tools/                    Helpers for working on the site. Not used by visitors
+netlify.toml              Hosting settings, and redirects from the first website's addresses
 ```
 
-## Technologies
+## Run it on your computer
 
-- Semantic HTML5, `<dialog>` for the video player, `<details>` for the shorter case studies
-- CSS custom properties (design tokens), CSS grid, `clamp()` type scale, `color-mix()`
-- Variable fonts: **Anybody** (display; its width axis is animated) and **Hanken Grotesk** (body)
-- Vanilla JavaScript: IntersectionObserver reveals, View Transitions API between pages, pointer-reactive hero type, 3D tilt and glare on project frames
-- The 3D head is plain SVG + JavaScript (no libraries)
-
-### The 3D head (`assets/img/site/avatar-front.svg` + `assets/js/avatar.js`)
-
-The portrait is a front-view redraw of the original illustration (`Asset-1.svg`) in the same palette. Its hair, beard, smile and navy shirt collar are matched to Prabu's photo, and it's inlined in `index.html`. The About section uses the separate face-in-"D" artwork (`assets/img/site/avatar-d.png`). Two things make it feel 3D:
-
-1. **Depth layers.** Every part sits in a `<g data-depth="n">` group. When the head turns, each layer shifts by n units, so the nose (18), mouth (14) and eyes (12) move more than the face (0), while the back hair (-12) and ears (-16) move the opposite way. A light layer (-7) slides against the turn, so the face reads as round.
-2. **Perspective rotation.** The `.avatar-rig` wrapper rotates with CSS `perspective() rotateY() rotateX()` toward the pointer.
-
-The pupils (`[data-pupil]`) roll toward the pointer, or a finger on touch screens. The head blinks, floats and looks around on its own when idle. Glossy shading comes from SVG gradients only: blur filters were removed because they re-rasterise on every frame. The loop runs only while the head is on screen. With reduced motion, idle movement, floating and blinking are off, and the eyes still follow the pointer.
-
-**To edit the face:** change `assets/img/site/avatar-front.svg`, then paste its `<svg>` into the `.avatar-rig` element in `index.html` (keep `aria-hidden="true"`). To tune movement, change the `data-depth` values in the SVG, or the rotation amounts (16° / 10°) and pupil travel (9 / 7) in `avatar.js`.
-
-An earlier WebGL (Three.js) version of the head is archived in `D:\Claude\portfolio-archive\webgl-head`, outside the published site.
-## Run it locally
-
-Any static server works. Without Node or Python, use the included PowerShell server:
-
-```bash
+```powershell
 powershell -ExecutionPolicy Bypass -File tools/serve.ps1 -Port 5173
 ```
 
-Then open http://localhost:5173. Opening the HTML files directly also works, but video seeking and some browser features behave better over HTTP.
+Then open http://localhost:5173.
 
-With Node installed you can use `npx serve .`, and with Python `python -m http.server 5173`.
+## Change the text
 
-## Updating images and videos
+Open the HTML file and edit the words. The same facts appear in a few places, so change all of them:
 
-1. Put the new originals in a folder somewhere (for example `D:\raw-assets\graphic-design\new_logo\1.png`).
-2. Run the optimiser on that folder:
-   ```bash
-   powershell -ExecutionPolicy Bypass -File tools/optimize-assets.ps1 -Source D:\raw-assets
-   ```
-   It writes into `assets/img/...` and `assets/video/...` at the same relative path, lower-cased with spaces turned into hyphens. It also writes `tools/asset-manifest.csv` with every file's pixel size.
-3. To swap an image, keep the same file name and nothing else changes. Otherwise, update the `src` in the HTML.
-4. Run the link checker (see Testing).
+- Job dates and job text: `index.html`, under `id="experience"`. The dates are also in the fact lists of `log2base2.html` and `plato.html`.
+- Email, phone and links: at the end of every page, under `id="contact"`.
+- PrankPop downloads and number of pranks: `index.html` and `prankpop.html`. They come from the Google Play page, checked on 29 December 2026.
+- "Open to freelance projects and full-time roles": `index.html`, near the top, and the contact part of every page.
 
-**Videos:** export MP4 (H.264, AAC). Keep each file under about 20–30 MB: 1080p at 6–8 Mbps is plenty. [HandBrake](https://handbrake.fr/)'s "Fast 1080p30" preset is a good default. Every video needs a poster image. Use an existing still, or capture a frame with `tools/capture-posters.html`: run the server with `-AllowPosterUpload`, edit the job list at the top of that file, then open it in a browser.
+Use real facts only. When a number changes, change it everywhere it appears.
 
-**Car UI screens and in-car mockups:** the flat screens are in `assets/img/car-ux/screens/` and the rendered cabin mockups in `assets/img/car-ux/mockups/`. To add or replace a screen:
-1. Save the flat screen as `assets/img/car-ux/screens/<direction>-<screen>.jpg` (for example `sand-home.jpg`). 16:9 screens fit the standard display; 1920×720 screens use the ultra-wide one.
-2. Add it to the job list at the top of `tools/render-car-mockups.ps1`, picking a lighting theme: `dusk` (warm), `day`, `morning` (pastel) or `night`, plus `wide = 1` for ultra-wide screens.
-3. Start the local server, then run `powershell -ExecutionPolicy Bypass -File tools/render-car-mockups.ps1`. It uses headless Microsoft Edge to save 1600×1000 JPEGs.
-4. Add a tab to the matching screen switcher in `ui-ux.html` (each tab has `data-mockup` and `data-screen`).
+## Change a picture
 
-Higher-resolution exports of the screens (the current ones are about 580 px wide) would make both the mockups and the full-size view sharper.
+Each picture on the site has two or more sizes, so phones download a small one. In the HTML it looks like this:
 
-**GIFs:** keep them under about 2 MB. Anything larger should be an MP4 with `autoplay muted loop playsinline`.
+```html
+<img src="assets/img/cases/plato/hub-1600.webp"
+     srcset="assets/img/cases/plato/hub-800.webp 800w, assets/img/cases/plato/hub-1600.webp 1600w" ...>
+```
 
-## Adding a new project
+1. Export the new picture as WebP in the same widths. The number in the name is the width in pixels.
+2. Give it a **new name**. Browsers keep pictures for a week, so with an old name some visitors would still see the old picture.
+3. Update `src`, `srcset`, `width` and `height` in the HTML, and the `alt` text.
+4. Run the link check (below).
 
-Copy an existing block on the matching page and change the text and paths. Pick a block by shape:
+## Add a video
 
-| Page | For | Copy this |
-|---|---|---|
-| Home | Featured project | an `<a class="tile">` inside `.featured` (layout is set for six) |
-| UI/UX | Grid tile | an `<a class="tile">` inside `.project-index` |
-| UI/UX | Full case study | an `<article class="case">`: give it an `id`, then link the tile to `#that-id` |
-| UI/UX | Short case study | a `<details class="case-more">` (it opens automatically when linked by `#id`) |
-| UI/UX | Screen switcher (mockup + flat screen tabs) | a `<div class="switcher" data-switcher="Name">` block from the in-vehicle case study |
-| Graphic | Identity system | an `<article class="editorial ed-block">` (add `ed-flip` to mirror it) |
-| Graphic | Logo | a `<div class="logo-cell">` in `.logo-wall` (`span-2` makes it wide) |
-| Video | Video card | an `<article class="v-card v-4">` (`v-8`, `v-6`, `v-12` for other widths) |
-| Video | YouTube video | a `.reel-row` item with `data-youtube="VIDEO_ID"` |
+Any button with these attributes opens the player:
 
-**Image lightbox:** any `<button>` with `data-image="path.jpg"` and `data-title` opens the image full size in the same viewer.
+```html
+<button data-video="assets/video/film.mp4"
+        data-small="assets/video/film-phone.mp4"
+        data-poster="assets/img/posters/film.jpg"
+        data-title="Name of the film">
+```
 
-**Video triggers:** any `<button>` with `data-video="path.mp4"`, `data-poster` and `data-title` opens the player. Add `data-portrait` for 9:16 video. Use `data-youtube="ID"` instead of `data-video` for YouTube.
+- `data-small` is a lighter copy for phones (720p). Leave it out if the video is already under about 10 MB.
+- Add `data-portrait` for a vertical video.
+- Use `data-youtube="VIDEO_ID"` in place of `data-video` for YouTube.
+- `data-image="picture.webp"` opens a picture large. Add `data-long` for a full-page screenshot that scrolls.
 
-**Image frames:** wrap images in `<div class="frame ratio-16x9">` (also `16x10`, `4x3`, `3x2`, `1x1`, `4x5`, `3x4`, `9x16`, `21x9`). Add `data-reveal` for the scroll reveal, `zoom` for hover zoom, and `frame--scroll` for full-page website captures that scroll on hover.
+**Logo animations** are short silent videos, not GIFs. They play only while they are on the screen, and the still picture shows until then:
 
-**Rules for copy:** sentence case, no all-caps labels, real facts only. Mark anything missing with a `placeholder-note` block, as the existing ones do.
+```html
+<video data-loop="assets/video/loops/plato-wink.mp4" poster="assets/video/loops/plato-wink.webp"
+       width="1080" height="608" muted loop playsinline preload="none" aria-label="What it shows"></video>
+```
 
-## Build and deploy
+GitHub refuses files over 100 MB. The SLAM reel is 93 MB, so keep new ones well below that.
 
-There's no build step.
+## Add a short project
 
-**Netlify (recommended, keeps the current URL):**
-1. Push this folder to the `prabu-dass/dass_portfolio` repository, replacing the old files. Keep the old repo history or a branch as a backup.
-2. In Netlify, set the publish directory to `.` with an empty build command. `netlify.toml` already does this.
-3. `netlify.toml` redirects the old URLs (`/skills/...`, `/resume.html`) to the new pages, so existing links keep working.
+In `ui-ux.html`, copy one whole `<details>` block under "More projects" and give it a new `id`. A link to `ui-ux.html#that-id` opens it.
+Then add a card for it on the home page, under "More product work".
 
-**Drag and drop:** zip the folder and drop it on app.netlify.com/drop. Large videos make the upload slow. Git deploys handle them better.
+## The 3D head
 
-**Size note:** the videos total about 310 MB. Netlify and GitHub both accept that (the largest file, the showreel, is 63 MB, under GitHub's 100 MB limit). Re-encoding the larger videos as described above would cut that down considerably.
+The portrait is drawn in vector layers inside `index.html`. Each layer has a depth, `--z`, so the nose sits in front of the face and the ears behind it.
+`site.js` turns the whole head toward the pointer or the finger. When nobody is moving, a small cursor visits the four projects on the desk and the head looks along.
+The code stops running when the head is still or off the screen.
 
-If the site moves to a new domain, update the absolute URLs in the `og:image` tags, `robots.txt` and `sitemap.xml`.
+- How far it turns: the numbers `16`, `10` and `2` in `draw()`.
+- How far the pupils move: `17` and `13` in the same function.
+- Drawing source: `assets/img/site/avatar-front.svg`.
 
-## Testing
+Everything in the hero is measured in one unit, `--u`, set at the top of section 5 in `site.css`. It stops growing at 1440 px, so the hero lines up with the rest of the page on a large screen.
 
-```bash
+## The car cabin
+
+`tools/car-cockpit.html` draws the car interior in vector. The options are listed at the top of that file.
+On the website the cabin picture has a see-through windscreen. A moving road (`assets/img/motion/drive-*.svg`) runs behind it, and the UI screen sits on top as a normal picture, so it stays sharp and can be swapped.
+
+To add a screen, save it as `assets/img/cases/car/<look>-<name>-1280.webp` and `-640.webp`, then add a button with `data-part="<name>"` in `car-display.html`.
+
+## Why it opens fast
+
+- Everything after the second section of a page is skipped by the browser at first (`content-visibility` at the end of `site.css`). `site.js` lays those sections out one by one after the page is up.
+- The five small pictures on the desk are `loading="lazy"`, so the styles arrive before them.
+- The web fonts never block the page. `Anek Fallback` and `Hanken Fallback` are Arial, stretched to the same width, so the text does not jump when the real fonts arrive.
+- In the hero only `transform` and `opacity` move. Keep it that way: anything else is slow on phones.
+
+## Motion and access
+
+- With "reduce motion" switched on, the animations stand still and nothing moves by itself.
+- Everything works with the keyboard. Escape closes the menu and the viewer.
+
+## Check before publishing
+
+```powershell
 powershell -ExecutionPolicy Bypass -File tools/check-links.ps1
 ```
 
-This checks every local `src`, `href`, `poster`, `data-video` and `data-poster` reference and every in-page `#anchor`.
+It checks that every picture, video, page and #link on the site exists.
 
-See [`docs/02-testing.md`](docs/02-testing.md) for the full QA results and known limitations.
+## Publish
+
+Netlify publishes the `main` branch of `prabu-dass/dass_portfolio` by itself. There is no build command.
+Older versions stay in the repository as branches and tags, for example `old-portfolio`.
+If the site moves to a new address, update it in `robots.txt`, `sitemap.xml` and the `og:` lines at the top of every page.

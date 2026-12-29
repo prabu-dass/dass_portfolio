@@ -45,10 +45,25 @@
   to = "/#experience"
   status = 301
 
+# Pictures and videos may stay in the visitor's browser for a week. When you replace one,
+# give the new file a new name so everyone sees it.
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+# site.css and site.js are checked on every visit, so a design change shows at once.
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 [[headers]]
   for = "/*"
   [headers.values]

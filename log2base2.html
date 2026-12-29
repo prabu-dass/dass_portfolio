@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log2Base2: platform UX and learner dashboard, by Prabu Dass</title>
+  <meta name="description" content="Case study: how I designed the platform, learner dashboard, lesson page and animated drawings for Log2Base2, a visual programming site with 700K+ learners.">
+  <link rel="canonical" href="https://prabudass-portfolio.netlify.app/log2base2.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Log2Base2: platform UX and learner dashboard, by Prabu Dass">
+  <meta property="og:description" content="Case study: how I designed the platform, learner dashboard, lesson page and animated drawings for Log2Base2, a visual programming site with 700K+ learners.">
+  <meta property="og:url" content="https://prabudass-portfolio.netlify.app/log2base2.html">
+  <meta property="og:image" content="https://prabudass-portfolio.netlify.app/assets/img/share/log2base2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eceef4">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap"></noscript>
+</head>
+<body class="case-l2b2">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar-in">
+      <a class="logo" href="index.html" aria-label="Prabu Dass, home">Prabu <b><i>D</i>ass</b></a>
+      <nav class="nav" id="menu" aria-label="Main">
+        <ul>
+          <li class="only-sheet"><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html" aria-current="page">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-main btn-s" href="#contact">Hire me</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <div class="scrim" aria-hidden="true"></div>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap">
+        <div class="case-split">
+          <div>
+            <h1>Log2Base2</h1>
+            <p class="lede">Log2Base2 teaches programming through animation and has 700K+ learners. I designed its platform, its learner dashboard and the drawings that explain code.</p>
+          </div>
+          <div class="show show-l2b2" data-tilt>
+            <div class="show-in">
+              <span class="laptop"><span class="lid"><img src="assets/img/cases/l2b2/courses-800.webp" srcset="assets/img/cases/l2b2/courses-480.webp 480w, assets/img/cases/l2b2/courses-800.webp 800w, assets/img/cases/l2b2/courses-1600.webp 1600w" sizes="(max-width: 900px) 78vw, 44vw" width="1600" height="1000" alt="Learner dashboard: courses grouped by track, with a sidebar for videos, courses, profile, certificates and referrals" fetchpriority="high" decoding="async"></span><span class="base"></span></span>
+              <span class="chip chip-a"><img src="assets/img/cases/l2b2/lesson-1600.webp" srcset="assets/img/cases/l2b2/lesson-800.webp 800w, assets/img/cases/l2b2/lesson-1600.webp 1600w" sizes="(max-width: 900px) 34vw, 18vw" width="1600" height="1000" alt="Lesson page with an animated video" decoding="async"></span>
+              <span class="chip chip-b"><img src="assets/img/motion/bubble-sort.svg" width="640" height="360" alt="Animated drawing: numbered bubbles sort themselves while a fish swims by" decoding="async"></span>
+              <span class="chip chip-c"><img src="assets/img/cases/l2b2/path-1400.webp" srcset="assets/img/cases/l2b2/path-800.webp 800w, assets/img/cases/l2b2/path-1400.webp 1400w" sizes="(max-width: 900px) 30vw, 16vw" width="1400" height="797" alt="Learning path drawn as a road" decoding="async"></span>
+            </div>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Company</dt><dd>Log2Base2</dd></div>
+          <div><dt>My title</dt><dd>Senior Graphic Designer and Animator, on the product leadership team</dd></div>
+          <div><dt>When</dt><dd>Jul 2018 to Jul 2024</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Adobe XD, Photoshop, SVGator</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="part" aria-labelledby="problem">
+      <div class="wrap part-grid">
+        <h2 id="problem">The problem</h2>
+        <div>
+          <p class="big">The lessons were visual. The product around them was not.</p>
+          <div class="cols">
+            <div><b>Screens that didn't match</b><p>The platform was a set of static, unrelated pages. It looked like any other course site and hid the one thing that made it different.</p></div>
+            <div><b>One dashboard for everyone</b><p>A new learner, someone halfway through a course and someone coming back all saw the same flat page after login.</p></div>
+            <div><b>A lesson split over three pages</b><p>Watching, solving and practising each lived on its own page. Every step meant leaving the last one, and learners dropped off in between.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="role">
+      <div class="wrap part-grid">
+        <h2 id="role">My role</h2>
+        <div>
+          <p class="big">I owned the design, from the first flow to developer handoff.</p>
+          <ul class="checks">
+            <li>Information architecture, user journeys and wireframes</li>
+            <li>High-fidelity screens and prototypes in Adobe XD and Figma</li>
+            <li>Six animated illustrations, drawn and animated from scratch</li>
+            <li>With the product manager: what each screen shows first</li>
+            <li>With front-end developers: breakpoints, component behaviour and animation speed</li>
+            <li>Design of the pricing and course pages with product and marketing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process" style="margin-bottom: clamp(26px, 3vw, 46px)">The process</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-text"><h3>Start with who is looking</h3><p>I mapped the learner's journey and found three states the dashboard has to serve. With the product manager I decided what each one should see first.</p></div>
+            <div class="states">
+              <div><b>New here</b><span>Arrives with</span><strong>No history at all</strong><span>Sees first</span><strong>A guided path, never an empty page</strong></div>
+              <div><b>Halfway through</b><span>Arrives with</span><strong>Lessons in progress</strong><span>Sees first</span><strong>Continue learning, the strongest thing on the page</strong></div>
+              <div><b>Back again</b><span>Arrives with</span><strong>Finished lessons to revisit</strong><span>Sees first</span><strong>Progress as rings and bars, milestones in place</strong></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text"><h3>Put the whole lesson on one page</h3><p>I reordered the lesson as one path from top to bottom: watch, solve, practise. Practice shows one problem at a time, so nobody meets the full list before they are ready. Moving on never loads a new page.</p></div>
+            <div class="merge">
+              <div><h4>Before</h4><ul class="old-pages"><li>Video</li><li>Puzzle</li><li>Practice</li></ul></div>
+              <div><h4>After</h4><div class="new-page">
+                <span><em>Watch</em><img src="assets/img/cases/l2b2/lesson-1600.webp" srcset="assets/img/cases/l2b2/lesson-800.webp 800w, assets/img/cases/l2b2/lesson-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 34vw" width="1600" height="1000" alt="The lesson video at the top of the page" loading="lazy" decoding="async"></span>
+                <span><em>Solve</em><img src="assets/img/cases/l2b2/puzzle-1200.webp" srcset="assets/img/cases/l2b2/puzzle-700.webp 700w, assets/img/cases/l2b2/puzzle-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 34vw" width="1200" height="836" alt="A puzzle about the output of a C program, directly below the video" loading="lazy" decoding="async"></span>
+                <span><em>Practise</em><img src="assets/img/cases/l2b2/practice-1200.webp" srcset="assets/img/cases/l2b2/practice-700.webp 700w, assets/img/cases/l2b2/practice-1200.webp 1200w" sizes="(max-width: 900px) 90vw, 34vw" width="1200" height="952" alt="A practice problem with a code editor and test cases" loading="lazy" decoding="async"></span>
+              </div></div>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text"><h3>Build one set of parts</h3><p>Every page uses the same grid, cards, filters, accordions and buttons. The learner always finds the sidebar in the same place, and a developer builds each part once.</p></div>
+            <div class="shots">
+              <figure class="half-m"><a class="frame r-16x10 top" href="#screens"><img src="assets/img/cases/l2b2/trial-1600.webp" srcset="assets/img/cases/l2b2/trial-800.webp 800w, assets/img/cases/l2b2/trial-1600.webp 1600w" sizes="(max-width: 900px) 44vw, 27vw" width="1600" height="1000" alt="Free video lessons grouped by topic" loading="lazy" decoding="async"></a><figcaption>Cards and filters</figcaption></figure>
+              <figure class="half-m"><a class="frame r-16x10 top" href="#screens"><img src="assets/img/cases/l2b2/refer-1600.webp" srcset="assets/img/cases/l2b2/refer-800.webp 800w, assets/img/cases/l2b2/refer-1600.webp 1600w" sizes="(max-width: 900px) 44vw, 27vw" width="1600" height="1000" alt="Refer and earn page with a referral link, steps and numbers" loading="lazy" decoding="async"></a><figcaption>Same frame, new job: referrals</figcaption></figure>
+            </div>
+          </li>
+          <li class="step stack">
+            <div class="step-text"><h3>Let the drawings do the explaining</h3><p>I drew and animated six SVGs, one for each idea on the platform. SVG instead of video kept them small and sharp on any screen. Each loop is timed to catch the eye without pulling it away from the text.</p></div>
+            <div class="drawings">
+              <figure><span class="frame"><img src="assets/img/ui_ux/ux_design/homepage.svg" width="1600" height="900" alt="Animated drawing: adding a node to a linked list" loading="lazy" decoding="async"></span><figcaption>Platform overview</figcaption></figure>
+              <figure><span class="frame"><img src="assets/img/ui_ux/ux_design/code.svg" width="1600" height="900" alt="Animated drawing: memory allocation in C" loading="lazy" decoding="async"></span><figcaption>Working with code</figcaption></figure>
+              <figure><span class="frame"><img src="assets/img/ui_ux/ux_design/visual.svg" width="1600" height="900" alt="Animated drawing: baskets as array slots" loading="lazy" decoding="async"></span><figcaption>Visual learning</figcaption></figure>
+              <figure><span class="frame"><img src="assets/img/ui_ux/ux_design/ps.svg" width="1600" height="900" alt="Animated drawing: reading a problem statement" loading="lazy" decoding="async"></span><figcaption>Problem statement</figcaption></figure>
+              <figure><span class="frame"><img src="assets/img/ui_ux/ux_design/hint.svg" width="1600" height="900" alt="Animated drawing: watching a hint next to the code" loading="lazy" decoding="async"></span><figcaption>Hint</figcaption></figure>
+              <figure><span class="frame"><img src="assets/img/ui_ux/ux_design/solution.svg" width="1600" height="900" alt="Animated drawing: walking through the solution" loading="lazy" decoding="async"></span><figcaption>Solution</figcaption></figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="screens-band" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="head-row"><h2 id="screens-title">The screens</h2><p>Select any screen to see it large.</p></div>
+        <div class="shots">
+          <figure class="full"><button class="open" type="button" data-image="assets/img/cases/l2b2/courses-1600.webp" data-title="Dashboard: my courses"><span class="browser"><img src="assets/img/cases/l2b2/courses-800.webp" srcset="assets/img/cases/l2b2/courses-480.webp 480w, assets/img/cases/l2b2/courses-800.webp 800w, assets/img/cases/l2b2/courses-1600.webp 1600w" sizes="(max-width: 1440px) 92vw, 1328px" width="1600" height="1000" alt="Dashboard with courses grouped by track; the first track is open and three are folded" loading="lazy" decoding="async"></span></button><figcaption>Dashboard, my courses. The learner picks a language and a track; the other tracks stay folded.</figcaption></figure>
+          <figure><button class="open" type="button" data-image="assets/img/cases/l2b2/trial-1600.webp" data-title="Dashboard: free lessons"><span class="browser"><img src="assets/img/cases/l2b2/trial-1600.webp" srcset="assets/img/cases/l2b2/trial-800.webp 800w, assets/img/cases/l2b2/trial-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 46vw" width="1600" height="1000" alt="Dashboard with free video lessons for data structures and algorithms" loading="lazy" decoding="async"></span></button><figcaption>Free lessons, grouped by topic with a drawing for each</figcaption></figure>
+          <figure><button class="open" type="button" data-image="assets/img/cases/l2b2/lesson-1600.webp" data-title="Lesson page"><span class="browser"><img src="assets/img/cases/l2b2/lesson-1600.webp" srcset="assets/img/cases/l2b2/lesson-800.webp 800w, assets/img/cases/l2b2/lesson-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 46vw" width="1600" height="1000" alt="Lesson page with chapters on the left and an animated video" loading="lazy" decoding="async"></span></button><figcaption>Lesson page: chapters on the left, one path on the right</figcaption></figure>
+          <figure><button class="open" type="button" data-image="assets/img/cases/l2b2/course-1600.webp" data-title="Course page"><span class="browser"><img src="assets/img/cases/l2b2/course-1600.webp" srcset="assets/img/cases/l2b2/course-800.webp 800w, assets/img/cases/l2b2/course-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 46vw" width="1600" height="1000" alt="Dark course page: Crack Interview Problems in an Animated Way" loading="lazy" decoding="async"></span></button><figcaption>Course page: the product itself is the first thing a visitor sees</figcaption></figure>
+          <figure><button class="open" type="button" data-image="assets/img/cases/l2b2/pricing-1600.webp" data-title="Pricing page"><span class="browser"><img src="assets/img/cases/l2b2/pricing-1600.webp" srcset="assets/img/cases/l2b2/pricing-800.webp 800w, assets/img/cases/l2b2/pricing-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 46vw" width="1600" height="1000" alt="Pricing page with three plans, the best value highlighted" loading="lazy" decoding="async"></span></button><figcaption>Pricing page: three plans, one clear recommendation</figcaption></figure>
+          <figure><button class="open" type="button" data-image="assets/img/cases/l2b2/path-1400.webp" data-title="Learning path"><span class="browser"><img src="assets/img/cases/l2b2/path-1400.webp" srcset="assets/img/cases/l2b2/path-800.webp 800w, assets/img/cases/l2b2/path-1400.webp 1400w" sizes="(max-width: 640px) 92vw, 46vw" width="1400" height="797" alt="Learning path drawn as a road from beginner to algorithms" loading="lazy" decoding="async"></span></button><figcaption>Learning path: where you start decides where the road begins</figcaption></figure>
+          <figure><button class="open" type="button" data-image="assets/img/cases/l2b2/certificate-1600.webp" data-title="Dashboard: certificates"><span class="browser"><img src="assets/img/cases/l2b2/certificate-1600.webp" srcset="assets/img/cases/l2b2/certificate-800.webp 800w, assets/img/cases/l2b2/certificate-1600.webp 1600w" sizes="(max-width: 640px) 92vw, 46vw" width="1600" height="1000" alt="Certificate page with a name field and a sample certificate" loading="lazy" decoding="async"></span></button><figcaption>Certificates: a sample shows what the name will look like</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="part outcome" aria-labelledby="result">
+      <div class="wrap part-grid">
+        <h2 id="result">The result</h2>
+        <div>
+          <p class="big">The new screens shipped, and the parts kept being reused.</p>
+          <div class="cols">
+            <div><b>A pattern for the product</b><p>The dashboard's components and visual language became the base for the platform's later screens.</p></div>
+            <div><b>A template for lessons</b><p>The one-page lesson became the layout for every video lesson. The course page became the template for new courses.</p></div>
+            <div><b>A standard for drawings</b><p>Animated SVG became the way new concept pages explain themselves, on a platform with 700K+ learners.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="car-display.html"><span class="wrap"><span><span>Next case study</span><b>Car centre display</b></span><img src="assets/img/cases/car/glass-dark-960.webp" width="1920" height="720" alt="" loading="lazy" decoding="async"></span></a>
+  </main>
+
+  <!-- Contact -->
+  <section class="hire" id="contact" aria-labelledby="hire-title">
+    <div class="wrap section">
+      <img class="plane" src="assets/img/motion/plane.svg" width="560" height="220" alt="" loading="lazy" decoding="async">
+      <h2 id="hire-title">Need a product that explains itself?</h2>
+      <p class="lede" style="max-width: 52ch; margin-top: 20px">Send a short note with what you need. The buttons open an email with the right questions already in it.</p>
+      <div class="ways">
+        <div class="way way-1">
+          <h3>Freelance project</h3>
+          <p>Product screens, a design system, a website, a brand or a launch video. Useful to include:</p>
+          <ul>
+            <li>What you are building and who it is for</li>
+            <li>What you need from me</li>
+            <li>Your timeline and budget range</li>
+          </ul>
+          <a class="btn btn-main" href="mailto:prabudass@proton.me?subject=Freelance%20project&amp;body=Hi%20Prabu%2C%0A%0AWhat%20we%20are%20building%20and%20who%20it%20is%20for%3A%0A%0AWhat%20we%20need%3A%0A%0ATimeline%3A%0A%0ABudget%20range%3A%0A">Email me about a project</a>
+        </div>
+        <div class="way way-2">
+          <h3>Full-time role</h3>
+          <p>UI/UX lead, product designer or a senior design role. Useful to include:</p>
+          <ul>
+            <li>The role and the team</li>
+            <li>Location, or remote</li>
+            <li>A link to the job description</li>
+          </ul>
+          <a class="btn btn-light" href="mailto:prabudass@proton.me?subject=Full-time%20role&amp;body=Hi%20Prabu%2C%0A%0ARole%20and%20team%3A%0A%0ALocation%20or%20remote%3A%0A%0AJob%20description%20link%3A%0A">Email me about a role</a>
+        </div>
+      </div>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:prabudass@proton.me">prabudass@proton.me</a><button class="copy" type="button" data-copy="prabudass@proton.me">Copy address</button></li>
+        <li><span>Phone</span><a href="tel:+919626441750">+91 96264 41750</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/prabu-dass/" target="_blank" rel="noopener">in/prabu-dass</a></li>
+        <li><span>Based in</span><strong>Chennai, India</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Prabu Dass</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="viewer" aria-label="Viewer">
+    <div class="viewer-stage"></div>
+    <div class="viewer-bar"><p></p><button class="btn btn-light btn-s" type="button">Close</button></div>
+  </dialog>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

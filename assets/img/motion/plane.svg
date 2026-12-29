@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" role="img" aria-label="A paper plane loops and flies off with your message">
+  <!-- the message leaves. 7 s loop. -->
+  <style>
+    .p{offset-path:path("M14 176C96 214 206 188 214 112C219 62 152 58 152 104C152 158 262 150 336 108C404 70 450 44 520 26");offset-rotate:auto;animation:fly 7s cubic-bezier(.45,.05,.4,1) infinite both}@keyframes fly{0%{offset-distance:0%;opacity:0}5%{opacity:1}66%{offset-distance:100%;opacity:1}74%,100%{offset-distance:100%;opacity:0}}
+    .m{stroke-dasharray:100;animation:m 7s cubic-bezier(.45,.05,.4,1) infinite both}@keyframes m{0%{stroke-dashoffset:100}66%,100%{stroke-dashoffset:0}}
+    .t{animation:t 7s linear infinite both}@keyframes t{0%,70%{opacity:1}90%,100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.p{offset-distance:100%}}
+  </style>
+  <defs><mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="220"><path class="m" pathLength="100" d="M14 176C96 214 206 188 214 112C219 62 152 58 152 104C152 158 262 150 336 108C404 70 450 44 520 26" fill="none" stroke="#fff" stroke-width="10"/></mask><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfcaff"/></linearGradient></defs>
+  <g class="t"><path d="M14 176C96 214 206 188 214 112C219 62 152 58 152 104C152 158 262 150 336 108C404 70 450 44 520 26" mask="url(#k)" fill="none" stroke="#b9b3ff" stroke-width="3.500" stroke-dasharray="1 13" stroke-linecap="round"/></g>
+  <g class="p"><g transform="translate(-6 0)"><path d="M-34-26L34 0L-34 26L-22 3Z" fill="url(#w)"/><path d="M-22 3L34 0L-34-26Z" fill="#fff"/><path d="M-22 3L34 0L-12 12L-18 26Z" fill="#8f87f5"/></g></g>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" class="avatar-svg" data-avatar-svg="">
   <!--
-    Front view of Prabu's portrait, matched to his photo: thick swept-up hair, trimmed full beard
+    Front view of Prabu's portrait, matched to the photo: thick swept-up hair, trimmed full beard
     with a connected mustache, a smile, and a navy shirt collar. Palette from the original vector.
     Each <g data-depth="n"> is a depth layer: on head turn it shifts n units horizontally
     (negative = behind the face). Eyes are <g data-eye> with a [data-pupil] that tracks the pointer.
@@ -72,7 +72,7 @@
     <circle cx="300" cy="728" r="4" fill="#3c4690"/>
   </g>
 
-  <!-- back hair: thick, swept up and slightly to his left, tapered at the sides -->
+  <!-- back hair: thick, swept up and slightly to one side, tapered at the sides -->
   <g data-depth="-12">
     <path fill="url(#av-dark)" d="M140 345 Q130.9 326.8 129 305 Q122.6 284.5 124 262 Q113 241.1 128 220 Q126.2 199.2 140 182 Q137.4 159.2 158 148 Q163.8 127.9 182 118 Q189.1 95.7 212 94 Q225.7 78.2 246 77 Q262.3 59.3 284 67 Q303.1 56.5 322 62 Q343.9 50.3 360 64 Q381.3 60.7 396 72 Q419.5 69.3 428 88 Q446.7 94.4 454 112 Q472.7 119.6 470 142 Q481.3 156.7 478 178 Q491.6 194 480 216 Q486 235.8 476 256 Q475.9 278.9 468 300 Q467.6 324.3 460 345 L452 360 L148 360 Z"/>
     <ellipse cx="260" cy="100" rx="120" ry="26" fill="url(#av-glow)" opacity=".13" transform="rotate(-12 260 100)"/>

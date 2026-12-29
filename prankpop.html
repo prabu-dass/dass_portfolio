@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrankPop: an Android app I designed and built, by Prabu Dass</title>
+  <meta name="description" content="Case study: PrankPop, an Android prank app designed and built by Prabu Dass. How one fake clock, Prank Time, grew into 20+ pranks on Google Play.">
+  <link rel="canonical" href="https://prabudass-portfolio.netlify.app/prankpop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PrankPop: an Android app I designed and built, by Prabu Dass">
+  <meta property="og:description" content="Case study: PrankPop, an Android prank app designed and built by Prabu Dass. How one fake clock, Prank Time, grew into 20+ pranks on Google Play.">
+  <meta property="og:url" content="https://prabudass-portfolio.netlify.app/prankpop.html">
+  <meta property="og:image" content="https://prabudass-portfolio.netlify.app/assets/img/share/prankpop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#5f19d2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600..800&family=Hanken+Grotesk:wght@400..700&display=swap"></noscript>
+</head>
+<body class="case-prank">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <div class="bar-in">
+      <a class="logo" href="index.html" aria-label="Prabu Dass, home">Prabu <b><i>D</i>ass</b></a>
+      <nav class="nav" id="menu" aria-label="Main">
+        <ul>
+          <li class="only-sheet"><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html" aria-current="page">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+          <li><a href="index.html#about">About</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-main btn-s" href="#contact">Hire me</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <div class="scrim" aria-hidden="true"></div>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap">
+        <div class="case-split" style="margin-bottom: clamp(26px, 3vw, 46px)">
+          <div>
+            <h1><img src="assets/img/motion/pop.svg" width="512" height="480" alt="" decoding="async">PrankPop</h1>
+            <p class="lede">My own Android app: fake calls, fake chats, ghosts, bugs and a cracked screen, for your phone or a friend's. It began as Prank Time, a single fake clock.</p>
+            <div class="btns" style="margin-top: 26px">
+              <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=com.pixeldass.pranktime&amp;hl=en_IN" target="_blank" rel="noopener">See it on Google Play</a>
+            </div>
+          </div>
+          <div class="show show-prank">
+            <span class="phone pop"><img src="assets/img/cases/prank/s-video-515.webp" srcset="assets/img/cases/prank/s-video-300.webp 300w, assets/img/cases/prank/s-video-515.webp 515w" sizes="(max-width: 900px) 31vw, 20vw" width="515" height="1036" alt="Fake video call: Pop is calling" decoding="async"></span>
+            <span class="phone pop"><img src="assets/img/motion/prank-call.svg" width="515" height="1036" alt="Animation: a fake call from the boss is answered and turns into Pop, laughing: Pranked!" decoding="async"></span>
+            <span class="phone pop"><img src="assets/img/cases/prank/s-hacked-512.webp" srcset="assets/img/cases/prank/s-hacked-300.webp 300w, assets/img/cases/prank/s-hacked-512.webp 512w" sizes="(max-width: 900px) 31vw, 20vw" width="512" height="1030" alt="Scary prank: Hacked, virus found" decoding="async"></span>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Personal product, Android</dd></div>
+          <div><dt>My role</dt><dd>Idea, UX, UI, mascot, store art and development</dd></div>
+          <div><dt>Status</dt><dd>Live on Google Play since June 2026</dd></div>
+          <div><dt>Publisher</dt><dd>Pixel Dass</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="part" aria-labelledby="problem">
+      <div class="wrap part-grid">
+        <h2 id="problem">The problem</h2>
+        <div>
+          <p class="big">A prank fails the second someone doubts it.</p>
+          <div class="cols">
+            <div><b>It has to look real</b><p>A fake call has to ring like a real one. A fake clock has to look like that phone's own clock.</p></div>
+            <div><b>It has to show up alone</b><p>The prank appears at a set moment, when the phone is already in the friend's hand.</p></div>
+            <div><b>It has to end well</b><p>The joke should be over quickly and leave everyone laughing, not worried.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="role">
+      <div class="wrap part-grid">
+        <h2 id="role">My role</h2>
+        <div>
+          <p class="big">All of it, from the idea to the store page.</p>
+          <ul class="checks">
+            <li>The idea, the flows and the rules of each prank</li>
+            <li>Interface, mascot and artwork</li>
+            <li>Icon and store graphics</li>
+            <li>The Android app, and publishing it on Google Play</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process" style="margin-bottom: clamp(26px, 3vw, 46px)">The process</h2>
+        <ol class="steps pairs">
+          <li class="step">
+            <div class="step-text"><h3>Start with one prank</h3><p>The first version was called Prank Time and did one thing: put the wrong time on a friend's screen.</p><img src="assets/img/motion/fake-time.svg" width="300" height="180" alt="Animation: the real time is 7:10, they see 10:10" loading="lazy" decoding="async"></div>
+            <div class="pair">
+              <figure><span class="phone"><img src="assets/img/cases/prank/home-586.webp" srcset="assets/img/cases/prank/home-320.webp 320w, assets/img/cases/prank/home-586.webp 586w" sizes="(max-width: 900px) 44vw, 210px" width="586" height="1312" alt="Prank Time&#x27;s home screen" loading="lazy" decoding="async"></span><figcaption>Prank Time</figcaption></figure>
+              <figure><span class="phone"><img src="assets/img/cases/prank/result-586.webp" srcset="assets/img/cases/prank/result-320.webp 320w, assets/img/cases/prank/result-586.webp 586w" sizes="(max-width: 900px) 44vw, 210px" width="586" height="1312" alt="A friend&#x27;s home screen with a fake 10:10" loading="lazy" decoding="async"></span><figcaption>What they see</figcaption></figure>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text"><h3>Fix the hardest screen</h3><p>The first settings used scrolling pickers in long rows, and a duration made of two loose numbers. Now hour and minute have their own fields, AM and PM are buttons, and duration is one tap.</p></div>
+            <div class="pair">
+              <figure><span class="phone"><img src="assets/img/cases/prank/settings-v1-402.webp" width="402" height="874" alt="First settings screen with scrolling pickers" loading="lazy" decoding="async"></span><figcaption>First version</figcaption></figure>
+              <figure><span class="phone"><img src="assets/img/cases/prank/settings-586.webp" srcset="assets/img/cases/prank/settings-320.webp 320w, assets/img/cases/prank/settings-586.webp 586w" sizes="(max-width: 900px) 44vw, 210px" width="586" height="1312" alt="Settings with separate fields and one-tap durations" loading="lazy" decoding="async"></span><figcaption>Redesigned</figcaption></figure>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text"><h3>Make it believable</h3><p>29 clock styles follow how real phones show the time. The same idea later shaped the fake calls and messages: any name, any photo, and they look like the real thing.</p></div>
+            <div class="pair">
+              <figure><span class="phone"><img src="assets/img/cases/prank/clocks-586.webp" srcset="assets/img/cases/prank/clocks-320.webp 320w, assets/img/cases/prank/clocks-586.webp 586w" sizes="(max-width: 900px) 44vw, 210px" width="586" height="1312" alt="Grid of clock styles" loading="lazy" decoding="async"></span><figcaption>Pick a clock</figcaption></figure>
+              <figure><span class="phone pop"><img src="assets/img/cases/prank/s-messages-515.webp" srcset="assets/img/cases/prank/s-messages-300.webp 300w, assets/img/cases/prank/s-messages-515.webp 515w" sizes="(max-width: 900px) 44vw, 210px" width="515" height="1036" alt="Fake messages from Mom, a teacher and a delivery" loading="lazy" decoding="async"></span><figcaption>Fake messages</figcaption></figure>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text"><h3>Let friends prank friends</h3><p>Friends join with a simple code and become prank buddies. You choose the prank and the exact minute. They stay in control: one switch turns pranks off.</p></div>
+            <div class="pair">
+              <figure><span class="phone pop"><img src="assets/img/cases/prank/s-buddies-392.webp" srcset="assets/img/cases/prank/s-buddies-300.webp 300w, assets/img/cases/prank/s-buddies-392.webp 392w" sizes="(max-width: 900px) 44vw, 210px" width="392" height="788" alt="List of prank buddies with a Prank button each" loading="lazy" decoding="async"></span><figcaption>Pick a buddy</figcaption></figure>
+              <figure><span class="phone pop"><img src="assets/img/cases/prank/s-call-515.webp" srcset="assets/img/cases/prank/s-call-300.webp 300w, assets/img/cases/prank/s-call-515.webp 515w" sizes="(max-width: 900px) 44vw, 210px" width="515" height="1036" alt="Fake incoming call from Crush" loading="lazy" decoding="async"></span><figcaption>Their phone rings</figcaption></figure>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="screens-band" id="screens" aria-labelledby="screens-title" style="overflow: clip">
+      <div class="wrap">
+        <div class="head-row"><h2 id="screens-title">The screens</h2><p>Six kinds of prank and one happy ending. Scroll sideways.</p></div>
+        <ol class="phones" tabindex="0" aria-label="App screens, scroll sideways">
+          <li><span class="phone pop"><img src="assets/img/cases/prank/s-video-515.webp" srcset="assets/img/cases/prank/s-video-300.webp 300w, assets/img/cases/prank/s-video-515.webp 515w" sizes="236px" width="515" height="1036" alt="Fake video call from Pop" loading="lazy" decoding="async"></span><b>Video call</b><span class="say">Plays a video you recorded</span></li>
+          <li><span class="phone pop"><img src="assets/img/cases/prank/s-call-515.webp" srcset="assets/img/cases/prank/s-call-300.webp 300w, assets/img/cases/prank/s-call-515.webp 515w" sizes="236px" width="515" height="1036" alt="Fake incoming call" loading="lazy" decoding="async"></span><b>Fake call</b><span class="say">Any name, any photo, your voice</span></li>
+          <li><span class="phone pop"><img src="assets/img/cases/prank/s-messages-515.webp" srcset="assets/img/cases/prank/s-messages-300.webp 300w, assets/img/cases/prank/s-messages-515.webp 515w" sizes="236px" width="515" height="1036" alt="Fake message notifications" loading="lazy" decoding="async"></span><b>Fake messages</b><span class="say">Type anything you like</span></li>
+          <li><span class="phone pop"><img src="assets/img/cases/prank/s-hacked-512.webp" srcset="assets/img/cases/prank/s-hacked-300.webp 300w, assets/img/cases/prank/s-hacked-512.webp 512w" sizes="236px" width="512" height="1030" alt="Hacked screen with a fake virus warning" loading="lazy" decoding="async"></span><b>Scary pranks</b><span class="say">Hackers, viruses, ghosts and bugs</span></li>
+          <li><span class="phone pop"><img src="assets/img/cases/prank/s-chaos-515.webp" srcset="assets/img/cases/prank/s-chaos-300.webp 300w, assets/img/cases/prank/s-chaos-515.webp 515w" sizes="236px" width="515" height="1036" alt="Four screen effects: crack, melt, flood, freeze" loading="lazy" decoding="async"></span><b>Screen chaos</b><span class="say">Crack, melt, flood and freeze</span></li>
+          <li><span class="phone"><img src="assets/img/cases/prank/lock-586.webp" srcset="assets/img/cases/prank/lock-320.webp 320w, assets/img/cases/prank/lock-586.webp 586w" sizes="236px" width="586" height="1312" alt="Fake clock on a lock screen" loading="lazy" decoding="async"></span><b>Fake clock</b><span class="say">Where it all began</span></li>
+          <li><span class="phone pop"><img src="assets/img/cases/prank/s-pranked-512.webp" srcset="assets/img/cases/prank/s-pranked-300.webp 300w, assets/img/cases/prank/s-pranked-512.webp 512w" sizes="236px" width="512" height="1030" alt="Pop laughing above the word Pranked" loading="lazy" decoding="async"></span><b>The reveal</b><span class="say">Every prank ends with a laugh</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="pop">
+      <div class="wrap">
+        <div class="big-row pop-row"><div><h2 id="pop">Meet Pop</h2><p class="lede" style="margin-top: 14px; max-width: 40ch">With 20+ pranks the old alarm clock no longer fitted, so the app got a new face. Pop is the icon, the star of the store page and the one who gives the joke away.</p></div><img src="assets/img/motion/pop.svg" width="512" height="480" alt="Pop, a winking purple mascot with pink horns" loading="lazy" decoding="async"></div>
+        <div class="posters">
+          <span class="frame"><img src="assets/img/cases/prank/pop-pranks-720.webp" srcset="assets/img/cases/prank/pop-pranks-400.webp 400w, assets/img/cases/prank/pop-pranks-720.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" width="720" height="1280" alt="Store art: 20+ pranks" loading="lazy" decoding="async"></span>
+          <span class="frame"><img src="assets/img/cases/prank/pop-remote-720.webp" srcset="assets/img/cases/prank/pop-remote-400.webp 400w, assets/img/cases/prank/pop-remote-720.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" width="720" height="1280" alt="Store art: remote prank" loading="lazy" decoding="async"></span>
+          <span class="frame"><img src="assets/img/cases/prank/pop-video-call-720.webp" srcset="assets/img/cases/prank/pop-video-call-400.webp 400w, assets/img/cases/prank/pop-video-call-720.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" width="720" height="1280" alt="Store art: fake video call" loading="lazy" decoding="async"></span>
+          <span class="frame"><img src="assets/img/cases/prank/pop-pranked-720.webp" srcset="assets/img/cases/prank/pop-pranked-400.webp 400w, assets/img/cases/prank/pop-pranked-720.webp 720w" sizes="(max-width: 900px) 46vw, 23vw" width="720" height="1280" alt="Store art: every prank ends with a big laugh" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="part outcome" aria-labelledby="result">
+      <div class="wrap part-grid">
+        <h2 id="result">The result</h2>
+        <div>
+          <p class="big">A live app, designed, built and published on my own.</p>
+          <div class="cols">
+            <div><b>On Google Play</b><p>Released in June 2026 under my Pixel Dass name, with 100+ downloads so far.</p></div>
+            <div><b>From 1 prank to 20+</b><p>One fake clock became calls, chats, scares and screen chaos. The app is at version 1.4.</p></div>
+            <div><b>Start to finish</b><p>Idea, interface, artwork, code and store page all came from the same pair of hands.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="log2base2.html"><span class="wrap"><span><span>Next case study</span><b>Log2Base2</b></span><img src="assets/img/cases/l2b2/lesson-800.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span></a>
+  </main>
+
+  <!-- Contact -->
+  <section class="hire" id="contact" aria-labelledby="hire-title">
+    <div class="wrap section">
+      <img class="plane" src="assets/img/motion/plane.svg" width="560" height="220" alt="" loading="lazy" decoding="async">
+      <h2 id="hire-title">Have an app idea that needs one pair of hands?</h2>
+      <p class="lede" style="max-width: 52ch; margin-top: 20px">Send a short note with what you need. The buttons open an email with the right questions already in it.</p>
+      <div class="ways">
+        <div class="way way-1">
+          <h3>Freelance project</h3>
+          <p>Product screens, a design system, a website, a brand or a launch video. Useful to include:</p>
+          <ul>
+            <li>What you are building and who it is for</li>
+            <li>What you need from me</li>
+            <li>Your timeline and budget range</li>
+          </ul>
+          <a class="btn btn-main" href="mailto:prabudass@proton.me?subject=Freelance%20project&amp;body=Hi%20Prabu%2C%0A%0AWhat%20we%20are%20building%20and%20who%20it%20is%20for%3A%0A%0AWhat%20we%20need%3A%0A%0ATimeline%3A%0A%0ABudget%20range%3A%0A">Email me about a project</a>
+        </div>
+        <div class="way way-2">
+          <h3>Full-time role</h3>
+          <p>UI/UX lead, product designer or a senior design role. Useful to include:</p>
+          <ul>
+            <li>The role and the team</li>
+            <li>Location, or remote</li>
+            <li>A link to the job description</li>
+          </ul>
+          <a class="btn btn-light" href="mailto:prabudass@proton.me?subject=Full-time%20role&amp;body=Hi%20Prabu%2C%0A%0ARole%20and%20team%3A%0A%0ALocation%20or%20remote%3A%0A%0AJob%20description%20link%3A%0A">Email me about a role</a>
+        </div>
+      </div>
+      <ul class="reach">
+        <li><span>Email</span><a href="mailto:prabudass@proton.me">prabudass@proton.me</a><button class="copy" type="button" data-copy="prabudass@proton.me">Copy address</button></li>
+        <li><span>Phone</span><a href="tel:+919626441750">+91 96264 41750</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/prabu-dass/" target="_blank" rel="noopener">in/prabu-dass</a></li>
+        <li><span>Based in</span><strong>Chennai, India</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Prabu Dass</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="ui-ux.html">UI/UX design</a></li>
+          <li><a href="graphic-design.html">Graphic design</a></li>
+          <li><a href="video-animation.html">Video and animation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="viewer" aria-label="Viewer">
+    <div class="viewer-stage"></div>
+    <div class="viewer-bar"><p></p><button class="btn btn-light btn-s" type="button">Close</button></div>
+  </dialog>
+
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
