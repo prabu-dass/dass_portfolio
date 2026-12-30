@@ -53,7 +53,9 @@ The October version on the live site, measured with pagespeed.web.dev on the sam
 7. Six GIFs (4.9 MB together) are now short silent videos (1.4 MB) that play only while they are on the screen.
 8. Closing one video and opening another quickly could leave the player empty.
 9. Going from one page to another logged an error about the page transition. The rule for it now sits in the `<head>` of each page. A walk through all 8 pages on computer and phone sizes logs no errors.
-10. Large videos have a lighter copy for phones. The SLAM reel went from 93 MB to 14 MB.
+10. On phones the first screen moved a little when the web fonts arrived late (layout shift 0.18). The lines on the first screen now break at fixed places and the stand-in fonts are tuned for Android too. The same test gives 0.00.
+11. The showreel and the Encipher film had their index at the end of the file, so they started slowly (2.6 s). The index is now in front. Picture and sound are unchanged.
+12. Large videos have a lighter copy for phones. The SLAM reel went from 93 MB to 14 MB.
 
 ## Not tested
 

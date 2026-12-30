@@ -121,6 +121,7 @@ To add a screen, save it as `assets/img/cases/car/<look>-<name>-1280.webp` and `
 - Everything after the second section of a page is skipped by the browser at first (`content-visibility` at the end of `site.css`). `site.js` lays those sections out one by one after the page is up.
 - The five small pictures on the desk are `loading="lazy"`, so the styles arrive before them.
 - The web fonts never block the page. `Anek Fallback` and `Hanken Fallback` are Arial, stretched to the same width, so the text does not jump when the real fonts arrive.
+- `<br class="br-s">` breaks a line on phones only. The first screen keeps the same lines in every font, so nothing below it moves when the web fonts arrive.
 - In the hero only `transform` and `opacity` move. Keep it that way: anything else is slow on phones.
 
 ## Motion and access

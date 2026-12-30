@@ -24,8 +24,8 @@
   --rule: var(--line);
   --accent: var(--indigo);
 
-  --display: "Anek Latin", "Anek Tamil", "Anek Fallback", "Arial Narrow", Arial, sans-serif;
-  --body: "Hanken Grotesk", "Hanken Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Anek Latin", "Anek Fallback", "Anek Fallback Roboto", Arial, sans-serif;
+  --body: "Hanken Grotesk", "Hanken Fallback", "Hanken Fallback Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --t-xs: 0.8125rem;
   --t-s: 0.9375rem;
@@ -51,12 +51,18 @@
   --shadow-l: 0 2px 6px rgb(20 21 43 / 0.12), 0 50px 90px -40px rgb(20 21 43 / 0.7);
 }
 
-/* Fallback fonts, measured against the web fonts, so text does not jump when they arrive. */
-@font-face { font-family: "Anek Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 90.6%; ascent-override: 99.4%; descent-override: 22.1%; line-gap-override: 0%; }
-@font-face { font-family: "Anek Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 92.3%; ascent-override: 97.5%; descent-override: 21.7%; line-gap-override: 0%; }
-@font-face { font-family: "Anek Fallback"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 94%; ascent-override: 95.7%; descent-override: 21.3%; line-gap-override: 0%; }
-@font-face { font-family: "Hanken Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 100.6%; ascent-override: 99.4%; descent-override: 29.8%; line-gap-override: 0%; }
-@font-face { font-family: "Hanken Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 94.1%; ascent-override: 106.3%; descent-override: 31.9%; line-gap-override: 0%; }
+/* Stand-in fonts, sized to match the web fonts, so text does not jump when they arrive.
+   Arial is on Windows, Mac and iPhone, Liberation Sans on Linux, Roboto on Android. */
+@font-face { font-family: "Anek Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"); size-adjust: 90.4%; ascent-override: 99.6%; descent-override: 22.1%; line-gap-override: 0%; }
+@font-face { font-family: "Anek Fallback Roboto"; font-weight: 600; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 94.6%; ascent-override: 95.1%; descent-override: 21.1%; line-gap-override: 0%; }
+@font-face { font-family: "Anek Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"); size-adjust: 92.2%; ascent-override: 97.6%; descent-override: 21.7%; line-gap-override: 0%; }
+@font-face { font-family: "Anek Fallback Roboto"; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 96.5%; ascent-override: 93.3%; descent-override: 20.7%; line-gap-override: 0%; }
+@font-face { font-family: "Anek Fallback"; font-weight: 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"); size-adjust: 93.9%; ascent-override: 95.8%; descent-override: 21.3%; line-gap-override: 0%; }
+@font-face { font-family: "Anek Fallback Roboto"; font-weight: 800; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 98.3%; ascent-override: 91.6%; descent-override: 20.3%; line-gap-override: 0%; }
+@font-face { font-family: "Hanken Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo Regular"), local("Arimo-Regular"); size-adjust: 100.6%; ascent-override: 99.4%; descent-override: 29.8%; line-gap-override: 0%; }
+@font-face { font-family: "Hanken Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Arimo Bold"), local("Arimo-Bold"); size-adjust: 94.4%; ascent-override: 105.9%; descent-override: 31.8%; line-gap-override: 0%; }
+@font-face { font-family: "Hanken Fallback Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); size-adjust: 99.8%; ascent-override: 100.2%; descent-override: 30.1%; line-gap-override: 0%; }
+@font-face { font-family: "Hanken Fallback Roboto"; font-weight: 600 800; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 98.8%; ascent-override: 101.2%; descent-override: 30.4%; line-gap-override: 0%; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 92px; background: var(--paper); }
@@ -264,6 +270,9 @@ figcaption, .cap { margin-top: 12px; color: var(--muted); font-size: var(--t-s);
 .hero-side--l p:last-child { margin-top: 0.9em; color: var(--muted); }
 .hero-side .btns { margin-top: calc(var(--u) * 1.5); }
 .open-to { display: flex; align-items: baseline; gap: 0.6em; font-weight: 650; }
+/* fixed line breaks on phones: the lines stay the same in every font, so nothing below them moves */
+.br-s { display: none; }
+@media (max-width: 600px) { .br-s { display: inline; } }
 .open-to::before { content: ""; flex: none; width: 0.62em; height: 0.62em; border-radius: 50%; background: #18a058; box-shadow: 0 0 0 4px rgb(24 160 88 / 0.2); }
 
 .head-box { position: absolute; left: 50%; bottom: 0; --hw: calc(var(--u) * 32); width: var(--hw); margin-left: calc(var(--hw) / -2); }
@@ -382,6 +391,7 @@ figcaption, .cap { margin-top: 12px; color: var(--muted); font-size: var(--t-s);
   .tour span { font-size: 0.78rem; }
   .hero-side { position: static; width: auto; }
   .hero-role { margin-top: 10px; font-size: clamp(1.75rem, 8vw, 3rem); }
+  .hero-role, .open-to span { white-space: nowrap; }
   .hero-side p { max-width: 40ch; font-size: 1.06rem; }
   .hero-side--r { margin-top: 14px; }
   .hero-side .btns { margin-top: 18px; }
@@ -879,9 +889,10 @@ figcaption, .cap { margin-top: 12px; color: var(--muted); font-size: var(--t-s);
 .cine { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: min(100vh, 900px); min-height: min(100svh, 900px); padding-block: 120px clamp(34px, 4vw, 64px); overflow: hidden; background: #000; }
 .cine video, .cine > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cine::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgb(12 12 26 / 0.62), rgb(12 12 26 / 0.18) 34%, rgb(12 12 26 / 0.55) 66%, var(--ink)); }
-.cine h1 { max-width: 6.5em; font-size: clamp(3.3rem, 1rem + 10.4vw, 10.5rem); font-weight: 800; line-height: 0.86; letter-spacing: -0.034em; }
+.cine h1 { max-width: 7em; font-size: clamp(3.3rem, 1rem + 10.4vw, 10.5rem); font-weight: 800; line-height: 0.86; letter-spacing: -0.034em; }
 .cine .under { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(28px, 6vw, 110px); margin-top: clamp(18px, 2vw, 30px); align-items: end; }
 .cine .lede { max-width: 36ch; }
+@media (min-width: 360px) { .cine h1 { white-space: nowrap; } }
 @media (max-width: 860px) { .cine .under { grid-template-columns: 1fr; } .cine { min-height: min(86svh, 760px); } }
 
 .films { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 48px) var(--gap); align-items: start; }

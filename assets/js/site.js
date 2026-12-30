@@ -48,7 +48,7 @@
   if (location.hash) late.forEach(layOut);
   else addEventListener("load", () => {
     const later = window.requestIdleCallback || ((f) => setTimeout(f, 40));
-    const next = () => { const el = late.shift(); if (el) { layOut(el); later(next); } };
+    const next = () => { const el = late.shift(); if (el) { layOut(el); later(next, { timeout: 400 }); } };
     later(next);
   });
   document.addEventListener("click", (e) => { if (e.target.closest?.('a[href*="#"]')) late.forEach(layOut); }, true);
